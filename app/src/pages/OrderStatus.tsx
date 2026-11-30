@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router';
 import { trpc } from '@/providers/trpc';
 import { Coffee, Loader2, CheckCircle, Clock, Package, XCircle } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { formatMoney } from '@/lib/format';
 
 const STEPS = ['pending', 'confirmed', 'ready', 'completed'] as const;
 type Step = typeof STEPS[number];
@@ -247,13 +248,13 @@ export default function OrderStatus() {
             {items.map(it => (
               <li key={it.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, color: '#181818' }}>
                 <span>{it.quantity}× {it.itemName}</span>
-                <span style={{ color: '#5E5E5E' }}>${(Number(it.unitPrice) * it.quantity).toFixed(2)}</span>
+                <span style={{ color: '#5E5E5E' }}>{formatMoney((Number(it.unitPrice) * it.quantity))}</span>
               </li>
             ))}
           </ul>
           <div style={{ borderTop: '1px solid rgba(24,24,24,0.08)', marginTop: 14, paddingTop: 12, display: 'flex', justifyContent: 'space-between', fontWeight: 600, color: '#181818' }}>
             <span>Total</span>
-            <span>${Number(order.totalAmount).toFixed(2)}</span>
+            <span>{formatMoney(Number(order.totalAmount))}</span>
           </div>
         </div>
 

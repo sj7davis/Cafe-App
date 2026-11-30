@@ -3,6 +3,7 @@ import { trpc } from '@/providers/trpc';
 import {
   Loader2, Check, Plus,
 } from 'lucide-react';
+import { formatMoney } from '@/lib/format';
 
 type DeliveryPlatform = 'all' | 'uber_eats' | 'doordash' | 'menulog' | 'manual';
 
@@ -100,8 +101,8 @@ export function DeliveryTab() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {[
           { label: 'Total Orders', value: String(totalOrders) },
-          { label: 'Net Revenue', value: `$${Number(totalNet).toFixed(2)}` },
-          { label: 'Platform Fees', value: `$${Number(totalFees).toFixed(2)}` },
+          { label: 'Net Revenue', value: `${formatMoney(Number(totalNet))}` },
+          { label: 'Platform Fees', value: `${formatMoney(Number(totalFees))}` },
         ].map(s => (
           <div key={s.label} className="border p-5" style={{ borderColor: 'var(--op-border-soft)', background: 'var(--op-stat-bg)' }}>
             <span style={{ fontFamily: 'Geist Mono', fontSize: '0.5625rem', letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'var(--op-text-secondary)', display: 'block', marginBottom: '0.5rem' }}>{s.label}</span>
@@ -210,9 +211,9 @@ export function DeliveryTab() {
                       <td style={{ padding: '10px 10px', color: 'var(--op-text-secondary)', maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={order.items}>
                         {order.items ? (order.items.length > 40 ? order.items.slice(0, 40) + '…' : order.items) : '—'}
                       </td>
-                      <td style={{ padding: '10px 10px' }}>${Number(order.subtotal ?? 0).toFixed(2)}</td>
-                      <td style={{ padding: '10px 10px', color: '#B85450' }}>${Number(order.platformFee ?? 0).toFixed(2)}</td>
-                      <td style={{ padding: '10px 10px', color: '#5E8B5E', fontWeight: 500 }}>${Number(order.net ?? 0).toFixed(2)}</td>
+                      <td style={{ padding: '10px 10px' }}>{formatMoney(Number(order.subtotal ?? 0))}</td>
+                      <td style={{ padding: '10px 10px', color: '#B85450' }}>{formatMoney(Number(order.platformFee ?? 0))}</td>
+                      <td style={{ padding: '10px 10px', color: '#5E8B5E', fontWeight: 500 }}>{formatMoney(Number(order.net ?? 0))}</td>
                       <td style={{ padding: '10px 10px' }}>
                         <span style={{ fontSize: 11, fontFamily: 'Geist Mono', padding: '2px 8px', background: 'rgba(94,139,94,0.1)', color: '#5E8B5E', textTransform: 'uppercase' }}>
                           {order.status || 'delivered'}

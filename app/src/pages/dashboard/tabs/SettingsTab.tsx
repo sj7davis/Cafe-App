@@ -8,6 +8,7 @@ import {
 
 
 import { DS, TabletPinSection } from '../shared';
+import { formatDate } from '@/lib/format';
 
 
 export function SettingsTab({ venue }: { venue: any }) {
@@ -187,7 +188,7 @@ export function SettingsTab({ venue }: { venue: any }) {
               <div>
                 <p className="font-data mb-2" style={{ fontSize: '0.625rem', color: '#5E8B5E' }}>
                   <Check size={10} className="inline mr-1" /> Connected
-                  {(xeroConn as any).lastSyncAt && <span style={{ color: 'var(--op-text-secondary)', marginLeft: 8 }}>Last sync: {new Date((xeroConn as any).lastSyncAt).toLocaleDateString()}</span>}
+                  {(xeroConn as any).lastSyncAt && <span style={{ color: 'var(--op-text-secondary)', marginLeft: 8 }}>Last sync: {formatDate(new Date((xeroConn as any).lastSyncAt))}</span>}
                 </p>
                 <div className="flex flex-wrap gap-2 items-center mb-3">
                   <input type="date" value={xeroSyncFrom} onChange={e => setXeroSyncFrom(e.target.value)} className="border px-3 py-2 focus:outline-none" style={{ fontFamily: 'Inter', fontSize: '0.8125rem', color: 'var(--op-text)', borderColor: 'var(--op-border-strong)', background: 'transparent' }} />

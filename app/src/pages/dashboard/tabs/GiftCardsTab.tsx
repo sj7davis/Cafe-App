@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 
 import { DS } from '../shared';
+import { formatDate, formatMoney } from '@/lib/format';
 
 
 export function GiftCardsTab({ venueId: _venueId }: { venueId: number }) {
@@ -156,13 +157,13 @@ export function GiftCardsTab({ venueId: _venueId }: { venueId: number }) {
                 {cards.map(card => (
                   <tr key={card.id} style={{ borderBottom: '1px solid var(--op-border-soft)' }}>
                     <td style={{ padding: '10px 12px', fontFamily: 'Geist Mono', fontWeight: 700, letterSpacing: 2 }}>{card.code}</td>
-                    <td style={{ padding: '10px 12px' }}>${Number(card.amount).toFixed(2)}</td>
+                    <td style={{ padding: '10px 12px' }}>{formatMoney(Number(card.amount))}</td>
                     <td style={{ padding: '10px 12px', color: Number(card.balance) > 0 ? '#16a34a' : '#5E5E5E' }}>
-                      ${Number(card.balance).toFixed(2)}
+                      {formatMoney(Number(card.balance))}
                     </td>
                     <td style={{ padding: '10px 12px', color: 'var(--op-text-secondary)' }}>{card.recipientName || '—'}</td>
                     <td style={{ padding: '10px 12px', color: 'var(--op-text-secondary)', fontFamily: 'Geist Mono', fontSize: '0.625rem' }}>
-                      {new Date(card.createdAt).toLocaleDateString()}
+                      {formatDate(new Date(card.createdAt))}
                     </td>
                   </tr>
                 ))}

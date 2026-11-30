@@ -12,6 +12,7 @@ import {
 
 // ─── Role-based tab definitions ───
 import { playNewOrderChime, printReceipt, StatCard, StatusBadge } from '../shared';
+import { formatMoney, formatTime } from '@/lib/format';
 
 export function OrdersTab({ venueId, token, venue }: { venueId: number; token: string; venue?: any }) {
   const [statusFilter, setStatusFilter] = useState<string>('all');
@@ -75,7 +76,7 @@ export function OrdersTab({ venueId, token, venue }: { venueId: number; token: s
       escape(o.customerPhone ?? ''),
       escape(o.status ?? ''),
       escape(Number(o.totalAmount).toFixed(2)),
-      escape(o.pickupTime ? new Date(o.pickupTime).toLocaleTimeString() : ''),
+      escape(o.pickupTime ? formatTime(new Date(o.pickupTime)) : ''),
       escape(o.createdAt ? new Date(o.createdAt).toISOString().split('T')[0] : ''),
       escape(o.paymentMethod ?? ''),
     ]);
@@ -324,7 +325,7 @@ export function OrdersTab({ venueId, token, venue }: { venueId: number; token: s
             <StatCard icon={<ShoppingBag size={20} />} label="Today's Orders" value={String(todayOrders.length)} color="#1c1917" />
             <StatCard icon={<Clock size={20} />} label="Pending" value={String(todayPending)} color="#d97706" />
             <StatCard icon={<CheckCircle size={20} />} label="Completed" value={String(todayCompleted)} color="#16a34a" />
-            <StatCard icon={<TrendingUp size={20} />} label="Revenue" value={`$${todayRevenue.toFixed(2)}`} color="#2563eb" />
+            <StatCard icon={<TrendingUp size={20} />} label="Revenue" value={`${formatMoney(todayRevenue)}`} color="#2563eb" />
           </div>
         );
       })()}
@@ -369,7 +370,7 @@ export function OrdersTab({ venueId, token, venue }: { venueId: number; token: s
                       {order.orderNumber}
                     </td>
                     <td style={{ padding: '14px 16px', color: '#44403c' }}>{order.customerName}</td>
-                    <td style={{ padding: '14px 16px', color: '#78716c' }}>${Number(order.totalAmount).toFixed(2)}</td>
+                    <td style={{ padding: '14px 16px', color: '#78716c' }}>{formatMoney(Number(order.totalAmount))}</td>
                     <td style={{ padding: '14px 16px' }}>
                       <StatusBadge status={order.status} />
                     </td>
@@ -448,7 +449,7 @@ export function OrdersTab({ venueId, token, venue }: { venueId: number; token: s
                       )}
                     </td>
                     <td style={{ padding: '14px 16px', color: '#78716c', fontSize: '12px' }}>
-                      {new Date(order.createdAt).toLocaleTimeString()}
+                      {formatTime(new Date(order.createdAt))}
                     </td>
                     <td style={{ padding: '14px 16px' }} onClick={(e) => e.stopPropagation()}>
                       <button
@@ -480,7 +481,7 @@ export function OrdersTab({ venueId, token, venue }: { venueId: number; token: s
                             {selectedOrderItems.map((item: any) => (
                               <li key={item.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#44403c' }}>
                                 <span style={{ fontWeight: 500 }}>{item.quantity}× {item.itemName ?? item.name}</span>
-                                <span style={{ color: '#78716c' }}>${(Number(item.unitPrice) * item.quantity).toFixed(2)}</span>
+                                <span style={{ color: '#78716c' }}>{formatMoney((Number(item.unitPrice) * item.quantity))}</span>
                               </li>
                             ))}
                           </ul>

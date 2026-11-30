@@ -5,6 +5,7 @@ import {
   ChevronUp, Building2,
 } from 'lucide-react';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { formatMoney } from '@/lib/format';
 
 
 
@@ -63,7 +64,7 @@ export function AllVenuesTab() {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           <div className="border p-5" style={statCardStyle}>
             <span style={monoLabel}>Total Revenue (All Venues)</span>
-            <span style={bigNum}>${Number(consolidatedData.totalRevenue ?? 0).toFixed(2)}</span>
+            <span style={bigNum}>{formatMoney(Number(consolidatedData.totalRevenue ?? 0))}</span>
           </div>
           <div className="border p-5" style={statCardStyle}>
             <span style={monoLabel}>Total Orders</span>
@@ -125,7 +126,7 @@ export function AllVenuesTab() {
                     <div className="grid grid-cols-3 gap-3">
                       <div>
                         <span style={monoLabel}>Revenue</span>
-                        <span style={{ fontWeight: 500, fontSize: '0.9375rem', color: 'var(--op-text)' }}>${Number(stats.revenue ?? 0).toFixed(2)}</span>
+                        <span style={{ fontWeight: 500, fontSize: '0.9375rem', color: 'var(--op-text)' }}>{formatMoney(Number(stats.revenue ?? 0))}</span>
                       </div>
                       <div>
                         <span style={monoLabel}>Orders</span>

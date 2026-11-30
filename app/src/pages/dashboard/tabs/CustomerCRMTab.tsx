@@ -3,6 +3,7 @@ import { trpc } from '@/providers/trpc';
 import { Loader2, Search, Download, ChevronDown, ChevronUp, Users } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DS } from '../shared';
+import { formatDate, formatMoney } from '@/lib/format';
 
 const TIER_COLORS: Record<string, { bg: string; color: string }> = {
   gold:   { bg: 'rgba(234,179,8,0.15)',  color: '#b45309' },
@@ -20,7 +21,7 @@ function exportToCSV(rows: any[]) {
       `"${r.email ?? ''}"`,
       r.orderCount,
       r.totalSpent.toFixed(2),
-      r.lastOrderAt ? new Date(r.lastOrderAt).toLocaleDateString() : '',
+      r.lastOrderAt ? formatDate(new Date(r.lastOrderAt)) : '',
       r.loyaltyTier ?? '',
       r.loyaltyPoints ?? 0,
     ].join(',')),
@@ -150,7 +151,7 @@ export function CustomerCRMTab() {
                         <td style={tdStyle}><span style={{ fontWeight: 600 }}>{c.name || '—'}</span></td>
                         <td style={{ ...tdStyle, fontFamily: 'Geist Mono', fontSize: 12 }}>{c.phone}</td>
                         <td style={tdStyle}>{c.orderCount}</td>
-                        <td style={tdStyle}>${c.totalSpent.toFixed(2)}</td>
+                        <td style={tdStyle}>{formatMoney(c.totalSpent)}</td>
                         <td style={{ ...tdStyle, color: 'var(--op-text-secondary)', fontSize: 12 }}>
                           {c.lastOrderAt ? new Date(c.lastOrderAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}
                         </td>
@@ -179,7 +180,7 @@ export function CustomerCRMTab() {
                                 {(orderHistory as any[]).map((o) => (
                                   <div key={o.id} style={{ display: 'flex', gap: 16, alignItems: 'center', fontSize: 13, padding: '6px 0', borderBottom: '1px solid var(--op-border-soft)' }}>
                                     <span style={{ fontFamily: 'Geist Mono', fontSize: 11, color: 'var(--op-text-secondary)', minWidth: 100 }}>{o.orderNumber}</span>
-                                    <span style={{ color: 'var(--op-text)' }}>${Number(o.totalAmount).toFixed(2)}</span>
+                                    <span style={{ color: 'var(--op-text)' }}>{formatMoney(Number(o.totalAmount))}</span>
                                     <span style={{ fontSize: 11, padding: '1px 6px', borderRadius: 4, background: o.status === 'completed' ? 'rgba(16,185,129,0.1)' : 'var(--op-border-soft)', color: o.status === 'completed' ? '#065F46' : 'var(--op-text-secondary)', textTransform: 'capitalize' }}>{o.status}</span>
                                     <span style={{ color: 'var(--op-text-secondary)', fontSize: 12 }}>{new Date(o.createdAt).toLocaleDateString('en-AU')}</span>
                                   </div>
@@ -228,7 +229,7 @@ export function CustomerCRMTab() {
                         </span>
                         <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
                           <span style={{ ...tierColors, padding: '1px 6px', borderRadius: 99, fontSize: 10, fontWeight: 600, textTransform: 'capitalize' }}>{c.loyaltyTier ?? 'bronze'}</span>
-                          <span style={{ fontFamily: 'Geist Mono', fontSize: 12, fontWeight: 700, color: '#5E8B8B' }}>${c.totalSpent.toFixed(2)}</span>
+                          <span style={{ fontFamily: 'Geist Mono', fontSize: 12, fontWeight: 700, color: '#5E8B8B' }}>{formatMoney(c.totalSpent)}</span>
                         </span>
                       </div>
                       <div style={{ height: 4, background: 'var(--op-border-soft)', borderRadius: 2 }}>

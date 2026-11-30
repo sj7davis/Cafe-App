@@ -3,6 +3,7 @@ import { trpc } from '@/providers/trpc'
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 import { Coffee, Printer } from 'lucide-react'
+import { formatMoney } from '@/lib/format';
 
 export default function MenuCardPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -216,7 +217,7 @@ export default function MenuCardPage() {
                         fontWeight: 700, fontSize: '0.9rem', color: accentColor,
                         flexShrink: 0, paddingTop: 2,
                       }}>
-                        ${Number(item.price).toFixed(2)}
+                        {formatMoney(Number(item.price))}
                       </div>
                     </div>
                   ))}

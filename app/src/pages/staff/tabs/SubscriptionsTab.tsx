@@ -10,6 +10,7 @@ import {
 
 // ─── Role-based tab definitions ───
 import { StatCard } from '../shared';
+import { formatDate, formatMoney } from '@/lib/format';
 
 export function SubscriptionsTab({ venueId }: { venueId: number }) {
   const token = localStorage.getItem('b1-staff-token') || '';
@@ -38,7 +39,7 @@ export function SubscriptionsTab({ venueId }: { venueId: number }) {
       <h2 style={{ fontSize: '22px', fontWeight: 700, color: '#1c1917', margin: '0 0 24px' }}>Subscription Passes</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '28px' }}>
         <StatCard icon={<Users size={20} />} label="Active Passes" value={String(activeCount)} color="#1c1917" />
-        <StatCard icon={<CreditCard size={20} />} label="Total Value" value={`$${totalValue.toFixed(2)}`} color="#16a34a" />
+        <StatCard icon={<CreditCard size={20} />} label="Total Value" value={`${formatMoney(totalValue)}`} color="#16a34a" />
         <StatCard icon={<Coffee size={20} />} label="Credits Remaining" value={String(totalCreditsRemaining)} color="#d97706" />
       </div>
 
@@ -61,7 +62,7 @@ export function SubscriptionsTab({ venueId }: { venueId: number }) {
         {!editConfig ? (
           passConfig ? (
             <p style={{ margin: 0, fontSize: '14px', color: '#44403c' }}>
-              Current Pass: <strong>{passConfig.name}</strong> — {passConfig.totalCredits} credits for ${Number(passConfig.price).toFixed(2)}
+              Current Pass: <strong>{passConfig.name}</strong> — {passConfig.totalCredits} credits for {formatMoney(Number(passConfig.price))}
             </p>
           ) : (
             <p style={{ margin: 0, fontSize: '14px', color: '#78716c' }}>No pass configured</p>
@@ -120,9 +121,9 @@ export function SubscriptionsTab({ venueId }: { venueId: number }) {
                 <td style={{ padding: '12px', fontSize: '14px' }}>{p.phone}</td>
                 <td style={{ padding: '12px', fontSize: '14px' }}>{p.name}</td>
                 <td style={{ padding: '12px', fontSize: '14px' }}>{p.remainingCredits}/{p.totalCredits}</td>
-                <td style={{ padding: '12px', fontSize: '14px' }}>${Number(p.price).toFixed(2)}</td>
-                <td style={{ padding: '12px', fontSize: '14px', color: '#78716c' }}>{p.expiresAt ? new Date(p.expiresAt).toLocaleDateString() : '—'}</td>
-                <td style={{ padding: '12px', fontSize: '14px', color: '#78716c' }}>{new Date(p.createdAt).toLocaleDateString()}</td>
+                <td style={{ padding: '12px', fontSize: '14px' }}>{formatMoney(Number(p.price))}</td>
+                <td style={{ padding: '12px', fontSize: '14px', color: '#78716c' }}>{p.expiresAt ? formatDate(new Date(p.expiresAt)) : '—'}</td>
+                <td style={{ padding: '12px', fontSize: '14px', color: '#78716c' }}>{formatDate(new Date(p.createdAt))}</td>
               </tr>
             ))}
           </tbody>

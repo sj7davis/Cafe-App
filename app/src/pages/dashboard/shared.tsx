@@ -11,6 +11,7 @@ import {
 import { useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { formatMoney } from '@/lib/format';
 
 
 export const DS = {
@@ -584,14 +585,14 @@ export function SortableMenuRow({
         {/* Name / price / badges */}
         <div style={{ flex: 1, minWidth: 0 }}>
           <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--op-text)', display: 'block', marginBottom: 3 }}>{item.name}</span>
-          <span style={{ fontFamily: 'Geist Mono', fontSize: 13, color: 'var(--op-text)', fontWeight: 700 }}>${Number(item.price).toFixed(2)}</span>
+          <span style={{ fontFamily: 'Geist Mono', fontSize: 13, color: 'var(--op-text)', fontWeight: 700 }}>{formatMoney(Number(item.price))}</span>
           {cost != null && String(cost) !== '' && Number(item.price) > 0 && (() => {
             const margin = ((Number(item.price) - Number(cost)) / Number(item.price)) * 100;
             const ok = margin >= 0;
             return (
               <span
                 className="font-data"
-                title={`Cost $${Number(cost).toFixed(2)} · $${(Number(item.price) - Number(cost)).toFixed(2)} profit per item`}
+                title={`Cost ${formatMoney(Number(cost))} · ${formatMoney((Number(item.price) - Number(cost)))} profit per item`}
                 style={{ marginLeft: 8, fontSize: 10, padding: '1px 6px', borderRadius: 4, background: ok ? 'rgba(94,139,94,0.12)' : 'rgba(184,84,80,0.12)', color: ok ? '#5E8B5E' : '#B85450', letterSpacing: '0.04em' }}
               >
                 {margin.toFixed(0)}% margin
@@ -707,7 +708,7 @@ function ModifiersPanel({ menuItemId, venueId, token }: { menuItemId: number; ve
                 <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--op-text)' }}>{g.name}</span>
                 {g.required && <span className="font-data" style={{ fontSize: '0.5625rem', marginLeft: 8, padding: '1px 5px', background: 'var(--op-border-soft)', color: 'var(--op-text-secondary)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Required</span>}
                 <div style={{ fontSize: '0.75rem', color: 'var(--op-text-secondary)', marginTop: 2 }}>
-                  {(g.options ?? []).map(o => o.priceAdj ? `${o.name} +$${o.priceAdj.toFixed(2)}` : o.name).join(' · ')}
+                  {(g.options ?? []).map(o => o.priceAdj ? `${o.name} +${formatMoney(o.priceAdj)}` : o.name).join(' · ')}
                 </div>
               </div>
               <button onClick={() => deleteMutation.mutate({ token, modifierId: g.id })} disabled={deleteMutation.isPending} title="Delete group" className="p-2 border hover:bg-[#B85450] hover:text-[#F3F2EE] hover:border-[#B85450] transition-all" style={{ borderColor: 'var(--op-border-strong)', color: 'var(--op-text)', background: 'transparent', flexShrink: 0 }}>

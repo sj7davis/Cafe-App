@@ -9,6 +9,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 
 import { DS } from '../shared';
+import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
 
 
 export function CampaignsTab({ venueId: _venueId }: { venueId: number }) {
@@ -115,7 +116,7 @@ export function CampaignsTab({ venueId: _venueId }: { venueId: number }) {
                   <span style={{ fontFamily: 'Geist Mono', fontSize: 10, padding: '1px 6px', background: c.status === 'sent' ? 'rgba(94,139,94,0.12)' : 'var(--op-border-soft)', color: c.status === 'sent' ? '#5E8B5E' : '#5E5E5E', textTransform: 'uppercase' as const, letterSpacing: '0.06em' }}>{c.status}</span>
                   <span style={{ fontSize: 12, color: 'var(--op-text-secondary)' }}>{segmentLabel[c.segment] || c.segment}</span>
                 </div>
-                {c.sentAt && <p style={{ fontSize: 11, color: 'var(--op-text-secondary)', fontFamily: 'Geist Mono' }}>Sent: {new Date(c.sentAt).toLocaleString()}</p>}
+                {c.sentAt && <p style={{ fontSize: 11, color: 'var(--op-text-secondary)', fontFamily: 'Geist Mono' }}>Sent: {formatDateTime(new Date(c.sentAt))}</p>}
                 {c.recipientCount != null && <p style={{ fontSize: 11, color: 'var(--op-text-secondary)' }}>Recipients: {c.recipientCount}</p>}
               </div>
               <div className="flex gap-2 items-center">
@@ -168,10 +169,10 @@ export function CampaignsTab({ venueId: _venueId }: { venueId: number }) {
                 {(birthdayVouchers as any[]).map((v) => (
                   <tr key={v.id} style={{ borderBottom: '1px solid var(--op-border-soft)' }}>
                     <td style={{ padding: '8px 10px', fontFamily: 'Geist Mono', fontWeight: 600, color: 'var(--op-text)' }}>{v.code}</td>
-                    <td style={{ padding: '8px 10px', color: 'var(--op-text)' }}>${Number(v.value).toFixed(2)}</td>
+                    <td style={{ padding: '8px 10px', color: 'var(--op-text)' }}>{formatMoney(Number(v.value))}</td>
                     <td style={{ padding: '8px 10px', color: 'var(--op-text)' }}>{v.usedCount ?? 0} / {v.maxUses ?? 1}</td>
-                    <td style={{ padding: '8px 10px', color: 'var(--op-text-secondary)' }}>{v.expiresAt ? new Date(v.expiresAt).toLocaleDateString() : '—'}</td>
-                    <td style={{ padding: '8px 10px', color: 'var(--op-text-secondary)' }}>{new Date(v.createdAt).toLocaleDateString()}</td>
+                    <td style={{ padding: '8px 10px', color: 'var(--op-text-secondary)' }}>{v.expiresAt ? formatDate(new Date(v.expiresAt)) : '—'}</td>
+                    <td style={{ padding: '8px 10px', color: 'var(--op-text-secondary)' }}>{formatDate(new Date(v.createdAt))}</td>
                   </tr>
                 ))}
               </tbody>

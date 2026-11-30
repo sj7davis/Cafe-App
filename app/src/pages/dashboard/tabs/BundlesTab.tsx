@@ -9,6 +9,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 
 import { DS } from '../shared';
+import { formatMoney } from '@/lib/format';
 
 
 export function BundlesTab({ venueId }: { venueId: number }) {
@@ -108,7 +109,7 @@ export function BundlesTab({ venueId }: { venueId: number }) {
                   <div className="flex items-center gap-2 mb-1">
                     <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--op-text)' }}>{b.name}</span>
                     <span style={{ fontFamily: 'Geist Mono', fontSize: 11, padding: '1px 6px', background: b.isActive ? 'rgba(94,139,94,0.12)' : 'rgba(184,84,80,0.10)', color: b.isActive ? '#5E8B5E' : '#B85450' }}>{b.isActive ? 'ACTIVE' : 'OFF'}</span>
-                    <span style={{ fontFamily: 'Geist Mono', fontSize: 13, fontWeight: 600, color: 'var(--op-text)' }}>${Number(b.bundlePrice).toFixed(2)}</span>
+                    <span style={{ fontFamily: 'Geist Mono', fontSize: 13, fontWeight: 600, color: 'var(--op-text)' }}>{formatMoney(Number(b.bundlePrice))}</span>
                   </div>
                   {b.description && <p style={{ fontSize: 13, color: 'var(--op-text-secondary)', marginBottom: 4 }}>{b.description}</p>}
                   <p style={{ fontSize: 11, color: 'var(--op-text-secondary)', fontFamily: 'Geist Mono' }}>Items: {Array.isArray(b.itemSlugs) ? (b.itemSlugs as string[]).join(', ') : String(b.itemSlugs || '').slice(0, 60)}</p>

@@ -3,6 +3,7 @@
 
 // ─── Opening hours (shared with the server's order check) ─────────────────────
 import { hoursForWeekday, formatMinutes } from '@contracts/opening-hours';
+import { formatMoney } from '@/lib/format';
 export { formatMinutes };
 
 export function getOpenStatus(venue: {
@@ -273,7 +274,7 @@ export function renderWebsiteBlocks(
                     {item.imageUrl && <img src={item.imageUrl} alt={item.name} style={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: Math.max(4, ts.cardRadius - 4), marginBottom: 10 }} />}
                     <div style={{ fontSize: 15, fontWeight: 700, color: ts.headingColor, marginBottom: 4 }}>{item.name}</div>
                     {item.description && <div style={{ fontSize: 12, color: ts.bodyColor, marginBottom: 8, lineHeight: 1.5 }}>{item.description}</div>}
-                    <div style={{ fontSize: 14, fontWeight: 700, color: accentColor }}>${parseFloat(item.price).toFixed(2)}</div>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: accentColor }}>{formatMoney(parseFloat(item.price))}</div>
                   </div>
                 ))}
               </div>

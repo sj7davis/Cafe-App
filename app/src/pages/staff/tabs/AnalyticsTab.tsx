@@ -17,6 +17,7 @@ import {
 
 // ─── Role-based tab definitions ───
 import { StatCard, CHART_COLORS, DOW_LABELS } from '../shared';
+import { formatDateTime, formatMoney } from '@/lib/format';
 
 export function AnalyticsTab({ venueId: _venueId, token }: { venueId: number; token: string }) {
   const [days, setDays] = useState(30);
@@ -214,7 +215,7 @@ export function AnalyticsTab({ venueId: _venueId, token }: { venueId: number; to
                 }} />
               <YAxis tick={{ fontSize: 11, fill: '#78716c' }}
                 tickFormatter={v => `$${v}`} />
-              <Tooltip formatter={(v: any) => [`$${Number(v).toFixed(2)}`, 'Revenue']} />
+              <Tooltip formatter={(v: any) => [`${formatMoney(Number(v))}`, 'Revenue']} />
               <Area type="monotone" dataKey="revenue" stroke="#5E8B8B" strokeWidth={2}
                 fill="url(#revenueGrad)" />
             </AreaChart>
@@ -256,7 +257,7 @@ export function AnalyticsTab({ venueId: _venueId, token }: { venueId: number; to
                     <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(v: any) => `$${Number(v).toFixed(2)}`} />
+                <Tooltip formatter={(v: any) => `${formatMoney(Number(v))}`} />
               </PieChart>
             </ResponsiveContainer>
           )}
@@ -291,7 +292,7 @@ export function AnalyticsTab({ venueId: _venueId, token }: { venueId: number; to
         {topWastedItems.length > 0 && (
           <div style={{ marginBottom: '16px' }}>
             <div style={{ fontSize: '12px', fontWeight: 600, color: '#a8a29e', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
-              High Waste Items {totalWasteEntries > 0 && <span style={{ fontWeight: 400, textTransform: 'none' }}>({totalWasteEntries} total entries, ${totalWasteCost.toFixed(2)} est. cost)</span>}
+              High Waste Items {totalWasteEntries > 0 && <span style={{ fontWeight: 400, textTransform: 'none' }}>({totalWasteEntries} total entries, {formatMoney(totalWasteCost)} est. cost)</span>}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {topWastedItems.slice(0, 5).map((item: any, i: number) => (
@@ -486,7 +487,7 @@ export function AnalyticsTab({ venueId: _venueId, token }: { venueId: number; to
                   )}
                   {item.count === 1 && item.latest.soldOutAt && (
                     <span style={{ marginLeft: '6px', fontSize: '12px', color: '#78716c' }}>
-                      — sold out at {new Date(item.latest.soldOutAt).toLocaleString()}
+                      — sold out at {formatDateTime(new Date(item.latest.soldOutAt))}
                     </span>
                   )}
                 </span>

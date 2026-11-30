@@ -6,6 +6,7 @@ import { trpc } from '@/providers/trpc';
 
 
 import { DS } from '../shared';
+import { formatMoney } from '@/lib/format';
 
 
 export function PassesTab({ venueId }: { venueId: number }) {
@@ -104,7 +105,7 @@ export function PassesTab({ venueId }: { venueId: number }) {
           Define the pass your customers purchase (e.g. "10 coffees for $45").
           {passConfig && (
             <span style={{ marginLeft: 8, color: '#16a34a', fontWeight: 600 }}>
-              Currently active: {passConfig.name} — {passConfig.totalCredits} credits for ${Number(passConfig.price).toFixed(2)}
+              Currently active: {passConfig.name} — {passConfig.totalCredits} credits for {formatMoney(Number(passConfig.price))}
             </span>
           )}
         </p>

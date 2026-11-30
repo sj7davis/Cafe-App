@@ -9,6 +9,7 @@ import {
 
 // ─── Role-based tab definitions ───
 import { StatCard } from '../shared';
+import { formatDate } from '@/lib/format';
 
 export function CorporateTab({ venueId: _venueId }: { venueId: number }) {
   const token = localStorage.getItem('b1-staff-token') || '';
@@ -131,7 +132,7 @@ export function CorporateTab({ venueId: _venueId }: { venueId: number }) {
                     {(a.paymentTerms ?? 'net_7').replace('_', ' ')}
                   </span>
                 </td>
-                <td style={{ padding: '12px', fontSize: '14px', color: '#78716c' }}>{new Date(a.createdAt).toLocaleDateString()}</td>
+                <td style={{ padding: '12px', fontSize: '14px', color: '#78716c' }}>{formatDate(new Date(a.createdAt))}</td>
               </tr>
             ))}
           </tbody>

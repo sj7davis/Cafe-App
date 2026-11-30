@@ -1,5 +1,6 @@
 // Shared helpers and small components for the staff dashboard tabs.
 import React from 'react';
+import { formatMoney } from '@/lib/format';
 
 
 
@@ -92,7 +93,7 @@ export function printReceipt(order: any, venue: any, printerSize: '80mm' | '58mm
     try {
       const items = typeof order.itemsJson === 'string' ? JSON.parse(order.itemsJson) : (order.items || []);
       return items.map((item: any) =>
-        `<tr><td>${item.name || item.itemName}${item.note ? `<br><small>${item.note}</small>` : ''}</td><td style="text-align:right">×${item.quantity || item.qty || 1}</td><td style="text-align:right">$${((item.unitPrice || item.price || 0) * (item.quantity || item.qty || 1)).toFixed(2)}</td></tr>`
+        `<tr><td>${item.name || item.itemName}${item.note ? `<br><small>${item.note}</small>` : ''}</td><td style="text-align:right">×${item.quantity || item.qty || 1}</td><td style="text-align:right">${formatMoney(((item.unitPrice || item.price || 0) * (item.quantity || item.qty || 1)))}</td></tr>`
       ).join('');
     } catch { return '<tr><td colspan="3">Items unavailable</td></tr>'; }
   })();
@@ -130,9 +131,9 @@ export function printReceipt(order: any, venue: any, printerSize: '80mm' | '58mm
   </table>
   <hr>
   <table>
-    ${discount > 0 ? `<tr><td>Discount</td><td style="text-align:right">-$${discount.toFixed(2)}</td></tr>` : ''}
-    ${tip > 0 ? `<tr><td>Tip</td><td style="text-align:right">$${tip.toFixed(2)}</td></tr>` : ''}
-    <tr class="total-row"><td class="bold">TOTAL</td><td style="text-align:right" class="bold">$${total.toFixed(2)} AUD</td></tr>
+    ${discount > 0 ? `<tr><td>Discount</td><td style="text-align:right">-${formatMoney(discount)}</td></tr>` : ''}
+    ${tip > 0 ? `<tr><td>Tip</td><td style="text-align:right">${formatMoney(tip)}</td></tr>` : ''}
+    <tr class="total-row"><td class="bold">TOTAL</td><td style="text-align:right" class="bold">${formatMoney(total)} AUD</td></tr>
   </table>
   <hr>
   <div class="center" style="font-size:10px">${order.paymentMethod === 'online' ? 'Paid online' : 'Pay at pickup'}</div>

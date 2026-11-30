@@ -3,6 +3,7 @@ import { trpc } from '@/providers/trpc';
 import { Loader2, RotateCcw, CheckCircle, AlertCircle } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { formatDate, formatMoney } from '@/lib/format';
 
 export function RefundsTab() {
   const token = localStorage.getItem('b1-owner-token') || '';
@@ -49,7 +50,7 @@ export function RefundsTab() {
       { token, orderId: order.id, amount: amt },
       {
         onSuccess: () => {
-          setRefundedIds(prev => ({ ...prev, [order.id]: `$${amt.toFixed(2)}` }));
+          setRefundedIds(prev => ({ ...prev, [order.id]: `${formatMoney(amt)}` }));
         },
       }
     );
@@ -107,15 +108,15 @@ export function RefundsTab() {
                         {order.customerPhone && <div style={{ fontSize: 11, color: 'var(--op-text-secondary)', fontFamily: 'Geist Mono' }}>{order.customerPhone}</div>}
                       </td>
                       <td style={{ padding: '10px 10px', fontWeight: 600, color: 'var(--op-text)' }}>
-                        ${parseFloat(order.totalAmount || 0).toFixed(2)}
+                        {formatMoney(parseFloat(order.totalAmount || 0))}
                         {parseFloat(order.refundAmount || 0) > 0 && (
                           <div style={{ fontSize: 11, fontWeight: 400, color: 'var(--op-text-secondary)' }}>
-                            ${parseFloat(order.refundAmount).toFixed(2)} refunded · ${remainingOf(order).toFixed(2)} left
+                            {formatMoney(parseFloat(order.refundAmount))} refunded · {formatMoney(remainingOf(order))} left
                           </div>
                         )}
                       </td>
                       <td style={{ padding: '10px 10px', color: 'var(--op-text-secondary)', fontFamily: 'Geist Mono', fontSize: 11 }}>
-                        {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : '—'}
+                        {order.createdAt ? formatDate(new Date(order.createdAt)) : '—'}
                       </td>
                       <td style={{ padding: '10px 10px' }}>
                         {isRefunded ? (

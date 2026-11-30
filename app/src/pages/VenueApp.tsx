@@ -5,6 +5,7 @@ import {
   ShoppingBag, ClipboardList, Star, User,
   Plus, Minus, X, Coffee, Loader2, CheckCircle,
 } from 'lucide-react'
+import { formatMoney } from '@/lib/format';
 
 const TEAL = '#5E8B8B'
 
@@ -251,7 +252,7 @@ export default function VenueApp() {
           }}
         >
           <span>🛒 {cartCount} item{cartCount !== 1 ? 's' : ''}</span>
-          <span>${cartTotal.toFixed(2)}</span>
+          <span>{formatMoney(cartTotal)}</span>
         </button>
       )}
 
@@ -290,7 +291,7 @@ export default function VenueApp() {
                   <div key={item.menuItemId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 14, fontWeight: 600, color: '#181818' }}>{item.name}</div>
-                      <div style={{ fontSize: 12, color: '#9ca3af' }}>${item.price.toFixed(2)} each</div>
+                      <div style={{ fontSize: 12, color: '#9ca3af' }}>{formatMoney(item.price)} each</div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <button onClick={() => removeFromCart(item.menuItemId)} style={qtyBtn}><Minus size={13} /></button>
@@ -304,7 +305,7 @@ export default function VenueApp() {
                   <input placeholder="Phone number" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} style={inputStyle} type="tel" />
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, fontWeight: 700, color: '#181818', padding: '8px 0' }}>
                     <span>Total</span>
-                    <span>${cartTotal.toFixed(2)}</span>
+                    <span>{formatMoney(cartTotal)}</span>
                   </div>
                   <button
                     onClick={handlePlaceOrder}
@@ -414,7 +415,7 @@ function OrderTab({
                         ))}
                       </div>
                     )}
-                    <div style={{ fontSize: 14, fontWeight: 700, color: accentColor, marginBottom: 8, marginTop: 4 }}>${Number(item.price).toFixed(2)}</div>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: accentColor, marginBottom: 8, marginTop: 4 }}>{formatMoney(Number(item.price))}</div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       {qty > 0 && !soldOut && (
                         <>
@@ -505,7 +506,7 @@ function MyOrdersTab({ venueId, navigate, slug }: { venueId: number; navigate: R
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: 12, color: '#9ca3af' }}>
-                  {new Date(order.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })} · ${Number(order.totalAmount).toFixed(2)}
+                  {new Date(order.createdAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })} · {formatMoney(Number(order.totalAmount))}
                 </span>
                 <button
                   onClick={() => { navigate(`/v/${slug}`) }}
@@ -552,7 +553,7 @@ function LoyaltyAppTab({ venueId }: { venueId: number }) {
     <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ background: TEAL, borderRadius: 14, padding: '20px 24px', color: '#fff', textAlign: 'center' }}>
         <div style={{ fontSize: 40, fontWeight: 800 }}>{balance}</div>
-        <div style={{ fontSize: 13, opacity: 0.85 }}>points · ${(balance / 10).toFixed(2)} value</div>
+        <div style={{ fontSize: 13, opacity: 0.85 }}>points · {formatMoney((balance / 10))} value</div>
       </div>
       <div style={{ background: '#fff', borderRadius: 12, padding: 16, boxShadow: '0 1px 4px rgba(0,0,0,0.07)' }}>
         <div style={{ fontSize: 12, fontWeight: 600, color: '#181818', marginBottom: 10 }}>Stamp Card ({stampsFilled}/{stampsTotal})</div>

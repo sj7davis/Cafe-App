@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useSearchParams, useNavigate } from 'react-router'
 import { trpc } from '@/providers/trpc'
 import { Coffee, Star, Heart, User, LogOut, ShoppingBag, Loader2 } from 'lucide-react'
+import { formatMoney } from '@/lib/format';
 
 const TEAL = '#5E8B8B'
 
@@ -127,7 +128,7 @@ function printCustomerReceipt(order: any, venueName: string) {
     try {
       const items = typeof order.itemsJson === 'string' ? JSON.parse(order.itemsJson) : (order.items || [])
       return items.map((item: any) =>
-        `<tr><td>${item.name || item.itemName}${item.note ? `<br><small>${item.note}</small>` : ''}</td><td style="text-align:right">×${item.quantity || item.qty || 1}</td><td style="text-align:right">$${((item.unitPrice || item.price || 0) * (item.quantity || item.qty || 1)).toFixed(2)}</td></tr>`
+        `<tr><td>${item.name || item.itemName}${item.note ? `<br><small>${item.note}</small>` : ''}</td><td style="text-align:right">×${item.quantity || item.qty || 1}</td><td style="text-align:right">${formatMoney(((item.unitPrice || item.price || 0) * (item.quantity || item.qty || 1)))}</td></tr>`
       ).join('')
     } catch { return '<tr><td colspan="3">Items unavailable</td></tr>' }
   })()
@@ -153,9 +154,9 @@ function printCustomerReceipt(order: any, venueName: string) {
   <table><tbody>${itemsHtml}</tbody></table>
   <hr>
   <table>
-    ${discount > 0 ? `<tr><td>Discount</td><td style="text-align:right">-$${discount.toFixed(2)}</td></tr>` : ''}
-    ${tip > 0 ? `<tr><td>Tip</td><td style="text-align:right">$${tip.toFixed(2)}</td></tr>` : ''}
-    <tr class="total-row"><td class="bold">TOTAL</td><td style="text-align:right" class="bold">$${total.toFixed(2)} AUD</td></tr>
+    ${discount > 0 ? `<tr><td>Discount</td><td style="text-align:right">-${formatMoney(discount)}</td></tr>` : ''}
+    ${tip > 0 ? `<tr><td>Tip</td><td style="text-align:right">${formatMoney(tip)}</td></tr>` : ''}
+    <tr class="total-row"><td class="bold">TOTAL</td><td style="text-align:right" class="bold">${formatMoney(total)} AUD</td></tr>
   </table>
   <hr>
   <div class="center" style="font-size:10px">${order.paymentMethod === 'online' ? 'Paid online' : 'Pay at pickup'}</div>
@@ -234,7 +235,7 @@ function OrdersTab({ venueId, phone, venue }: { venueId: number; phone: string; 
                 </div>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
-                <span style={{ fontSize: 15, fontWeight: 700, color: '#181818' }}>${Number(order.totalAmount).toFixed(2)}</span>
+                <span style={{ fontSize: 15, fontWeight: 700, color: '#181818' }}>{formatMoney(Number(order.totalAmount))}</span>
                 <span style={{ fontSize: 11, color: '#9ca3af' }}>{isExpanded ? '▲ Hide' : '▼ Details'}</span>
               </div>
             </div>
@@ -247,12 +248,12 @@ function OrdersTab({ venueId, phone, venue }: { venueId: number; phone: string; 
                     {parsedItems.map((item: any, i: number) => (
                       <li key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#44403c' }}>
                         <span>{item.quantity || item.qty || 1}× {item.name || item.itemName}</span>
-                        <span style={{ color: '#78716c' }}>${((item.unitPrice || item.price || 0) * (item.quantity || item.qty || 1)).toFixed(2)}</span>
+                        <span style={{ color: '#78716c' }}>{formatMoney(((item.unitPrice || item.price || 0) * (item.quantity || item.qty || 1)))}</span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p style={{ fontSize: 12, color: '#9ca3af', marginBottom: 12 }}>Total: ${Number(order.totalAmount).toFixed(2)}</p>
+                  <p style={{ fontSize: 12, color: '#9ca3af', marginBottom: 12 }}>Total: {formatMoney(Number(order.totalAmount))}</p>
                 )}
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button
@@ -305,7 +306,7 @@ function LoyaltyTab({ venueId, phone }: { venueId: number; phone: string }) {
       {/* Points balance */}
       <div style={{ background: TEAL, borderRadius: 16, padding: '20px 24px', color: '#fff', textAlign: 'center' }}>
         <div style={{ fontSize: 36, fontWeight: 800 }}>{balance}</div>
-        <div style={{ fontSize: 13, opacity: 0.85 }}>points · ${(balance / 10).toFixed(2)} value</div>
+        <div style={{ fontSize: 13, opacity: 0.85 }}>points · {formatMoney((balance / 10))} value</div>
       </div>
 
       {/* Stamp card */}
@@ -411,7 +412,7 @@ function FavouritesTab({ venueId, phone, venue }: { venueId: number; phone: stri
         <div key={fav.id} style={{ background: '#fff', borderRadius: 12, padding: 16, boxShadow: '0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04)', display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 13, fontWeight: 600, color: '#181818', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fav.label}</div>
-            <div style={{ fontSize: 12, color: '#9ca3af', marginTop: 2 }}>${Number(fav.totalAmount).toFixed(2)}</div>
+            <div style={{ fontSize: 12, color: '#9ca3af', marginTop: 2 }}>{formatMoney(Number(fav.totalAmount))}</div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
             {venue?.slug && (

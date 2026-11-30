@@ -11,6 +11,7 @@ import {
 
 // ─── Role-based tab definitions ───
 import { StatCard } from '../shared';
+import { formatDateTime, formatMoney } from '@/lib/format';
 
 export function InventoryTab({ venueId, isManager }: { venueId: number; isManager: boolean }) {
   const token = localStorage.getItem('b1-staff-token') || '';
@@ -226,7 +227,7 @@ export function InventoryTab({ venueId, isManager }: { venueId: number; isManage
                     {item.name}
                     {!item.isAvailable && item.soldOutAt && (
                       <div style={{ fontSize: '11px', color: '#a8a29e', marginTop: '2px' }}>
-                        Sold out {new Date(item.soldOutAt).toLocaleString()}
+                        Sold out {formatDateTime(new Date(item.soldOutAt))}
                       </div>
                     )}
                   </td>
@@ -252,7 +253,7 @@ export function InventoryTab({ venueId, isManager }: { venueId: number; isManage
 
                   {/* Price */}
                   <td style={{ padding: '14px 16px', color: '#44403c' }}>
-                    ${Number(item.price).toFixed(2)}
+                    {formatMoney(Number(item.price))}
                   </td>
 
                   {/* Stock Status */}

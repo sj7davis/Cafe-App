@@ -27,6 +27,7 @@ const MENU_SECTIONS: { category: string; label: string; icon: LucideIcon }[] = [
 import { pickupSlots, formatMinutes } from '@contracts/opening-hours';
 import { getOpenStatus, cartKey, isWithinHappyHour, renderWebsiteBlocks, type CartItem } from './venue-public/helpers';
 import { OrderAgainRow, ModifierModal, SplitBillPanel, MenuCard } from './venue-public/components';
+import { formatMoney } from '@/lib/format';
 
 export default function VenuePublic() {
   const { slug } = useParams<{ slug: string }>();
@@ -1325,7 +1326,7 @@ export default function VenuePublic() {
                               <div key={mi.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', background: '#fff', borderRadius: 8, border: '1px solid rgba(24,24,24,0.08)' }}>
                                 <div>
                                   <div style={{ fontSize: 13, fontWeight: 600, color: '#181818' }}>{mi.name}</div>
-                                  <div style={{ fontSize: 11, color: '#5E8B8B' }}>${Number(mi.price).toFixed(2)}</div>
+                                  <div style={{ fontSize: 11, color: '#5E8B8B' }}>{formatMoney(Number(mi.price))}</div>
                                 </div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                                   {qty > 0 && (
@@ -1362,7 +1363,7 @@ export default function VenuePublic() {
                         {addMoreCart.length > 0 && (
                           <div>
                             <div style={{ fontSize: 12, color: '#5E5E5E', marginBottom: 8 }}>
-                              {addMoreCart.reduce((s, c) => s + c.quantity, 0)} item(s) · ${addMoreCart.reduce((s, c) => s + c.price * c.quantity, 0).toFixed(2)}
+                              {addMoreCart.reduce((s, c) => s + c.quantity, 0)} item(s) · {formatMoney(addMoreCart.reduce((s, c) => s + c.price * c.quantity, 0))}
                             </div>
                             <button
                               disabled={createAddMoreOrder.isPending}
@@ -1458,7 +1459,7 @@ export default function VenuePublic() {
                           {item.note && (
                             <div style={{ fontSize: 11, color: '#5E8B8B', marginTop: 2 }}>{item.note}</div>
                           )}
-                          <div style={{ fontSize: 13, color: '#5E5E5E' }}>${item.price.toFixed(2)} each</div>
+                          <div style={{ fontSize: 13, color: '#5E5E5E' }}>{formatMoney(item.price)} each</div>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                           <button
@@ -1539,7 +1540,7 @@ export default function VenuePublic() {
                                     <span style={{ fontSize: 12, fontWeight: 600, color: '#181818' }}>{dateStr}</span>
                                     <span style={{ fontSize: 11, color: '#5E5E5E', marginLeft: 8 }}>#{order.orderNumber}</span>
                                   </div>
-                                  <span style={{ fontSize: 12, fontWeight: 600, color: '#181818' }}>${Number(order.totalAmount).toFixed(2)}</span>
+                                  <span style={{ fontSize: 12, fontWeight: 600, color: '#181818' }}>{formatMoney(Number(order.totalAmount))}</span>
                                 </div>
                                 <div style={{ fontSize: 12, color: '#5E5E5E', marginBottom: 8 }}>
                                   {displayItems.map((item, i) => (
@@ -1585,7 +1586,7 @@ export default function VenuePublic() {
                     <div style={{ marginTop: 4 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, flexWrap: 'wrap', marginBottom: 6 }}>
                         <span style={{ background: 'rgba(217,119,6,0.1)', color: '#d97706', borderRadius: 99, padding: '2px 10px', fontWeight: 600 }}>
-                          ⭐ {loyaltyBalance} pts — ${(loyaltyBalance / 10).toFixed(2)} available to redeem
+                          ⭐ {loyaltyBalance} pts — {formatMoney((loyaltyBalance / 10))} available to redeem
                         </span>
                         {/* Tier badge */}
                         {(() => {
@@ -1636,12 +1637,12 @@ export default function VenuePublic() {
                               <span style={{ fontWeight: 700, color: accentColor }}>
                                 {redeemPoints > 0 ? redeemPoints : Math.min(Math.floor(loyaltyBalance / 10) * 10, Math.floor(cartSubtotal * 10 / 10) * 10)} pts
                               </span>
-                              {' '}= <span style={{ fontWeight: 700, color: '#09090B' }}>${(Math.min(Math.floor(loyaltyBalance / 10) * 10, Math.floor(cartSubtotal * 10 / 10) * 10) / 10).toFixed(2)} off</span>
+                              {' '}= <span style={{ fontWeight: 700, color: '#09090B' }}>{formatMoney((Math.min(Math.floor(loyaltyBalance / 10) * 10, Math.floor(cartSubtotal * 10 / 10) * 10) / 10))} off</span>
                             </span>
                           </label>
                           {redeemPoints > 0 && (
                             <div style={{ marginTop: 6, fontSize: 12, color: '#71717A' }}>
-                              -{redeemPoints} pts = -${loyaltyDiscount.toFixed(2)} applied to your total
+                              -{redeemPoints} pts = -{formatMoney(loyaltyDiscount)} applied to your total
                             </div>
                           )}
                         </div>
@@ -1819,7 +1820,7 @@ export default function VenuePublic() {
                     <div style={{ fontSize: 13, color: '#16a34a', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span>🏷️ {appliedDiscount.code} — {appliedDiscount.description}</span>
                       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                        <span>-${appliedDiscount.amount.toFixed(2)}</span>
+                        <span>-{formatMoney(appliedDiscount.amount)}</span>
                         <button onClick={() => setAppliedDiscount(null)} style={{ background: 'none', border: 'none', color: '#78716c', cursor: 'pointer', fontSize: 13 }}>✕</button>
                       </div>
                     </div>
@@ -1843,7 +1844,7 @@ export default function VenuePublic() {
                           }}>
                             <div>
                               <div style={{ fontSize: 13, fontWeight: 600, color: '#181818' }}>{sug.name}</div>
-                              <div style={{ fontSize: 12, color: '#5E8B8B' }}>${Number(sug.price).toFixed(2)}</div>
+                              <div style={{ fontSize: 12, color: '#5E8B8B' }}>{formatMoney(Number(sug.price))}</div>
                             </div>
                             <button
                               onClick={() => {
@@ -1882,7 +1883,7 @@ export default function VenuePublic() {
                           cursor: 'pointer',
                         }}
                       >
-                        10% (${((cartSubtotal * 10) / 100).toFixed(2)})
+                        10% ({formatMoney(((cartSubtotal * 10) / 100))})
                       </button>
                       <button
                         onClick={() => setTipOption(15)}
@@ -1897,7 +1898,7 @@ export default function VenuePublic() {
                           cursor: 'pointer',
                         }}
                       >
-                        15% (${((cartSubtotal * 15) / 100).toFixed(2)})
+                        15% ({formatMoney(((cartSubtotal * 15) / 100))})
                       </button>
                       <button
                         onClick={() => setTipOption(20)}
@@ -1912,7 +1913,7 @@ export default function VenuePublic() {
                           cursor: 'pointer',
                         }}
                       >
-                        20% (${((cartSubtotal * 20) / 100).toFixed(2)})
+                        20% ({formatMoney(((cartSubtotal * 20) / 100))})
                       </button>
                       <button
                         onClick={() => setTipOption('custom')}
@@ -1961,7 +1962,7 @@ export default function VenuePublic() {
                     )}
                     {tipAmount > 0 && (
                       <p style={{ fontSize: 12, color: '#78716c', marginTop: 6 }}>
-                        Tip: ${tipAmount.toFixed(2)} — 100% goes to the team
+                        Tip: {formatMoney(tipAmount)} — 100% goes to the team
                       </p>
                     )}
                   </div>
@@ -2008,7 +2009,7 @@ export default function VenuePublic() {
                   {appliedGiftDiscount > 0 && (
                     <div style={{ fontSize: 13, color: '#16a34a', display: 'flex', justifyContent: 'space-between' }}>
                       <span>Gift card applied</span>
-                      <span>-${appliedGiftDiscount.toFixed(2)}</span>
+                      <span>-{formatMoney(appliedGiftDiscount)}</span>
                     </div>
                   )}
 
@@ -2037,38 +2038,38 @@ export default function VenuePublic() {
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                     <span style={{ color: '#5E5E5E' }}>Subtotal</span>
-                    <span style={{ fontWeight: 600 }}>${cartTotal.toFixed(2)}</span>
+                    <span style={{ fontWeight: 600 }}>{formatMoney(cartTotal)}</span>
                   </div>
                   {quote ? (
                     <>
                       {quote.pass > 0 && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, color: '#16a34a', fontSize: 13 }}>
                           <span>☕ Pass credit</span>
-                          <span>-${quote.pass.toFixed(2)}</span>
+                          <span>-{formatMoney(quote.pass)}</span>
                         </div>
                       )}
                       {quote.promo && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, color: '#16a34a', fontSize: 13 }}>
                           <span>{quote.promo.kind === 'happy_hour' ? '⚡' : '🏷️'} {quote.promo.label}</span>
-                          <span>-${quote.promo.amount.toFixed(2)}</span>
+                          <span>-{formatMoney(quote.promo.amount)}</span>
                         </div>
                       )}
                       {quote.giftCard > 0 && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, color: '#16a34a', fontSize: 13 }}>
                           <span>🎁 Gift card</span>
-                          <span>-${quote.giftCard.toFixed(2)}</span>
+                          <span>-{formatMoney(quote.giftCard)}</span>
                         </div>
                       )}
                       {quote.loyalty && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, color: '#d97706', fontSize: 13 }}>
                           <span>⭐ Loyalty points ({quote.loyalty.points} pts)</span>
-                          <span>-${quote.loyalty.amount.toFixed(2)}</span>
+                          <span>-{formatMoney(quote.loyalty.amount)}</span>
                         </div>
                       )}
                       {quote.surcharge && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', color: '#92400e', fontSize: '13px', marginBottom: 6 }}>
                           <span>🎉 {quote.surcharge.label}</span>
-                          <span>+${quote.surcharge.amount.toFixed(2)}</span>
+                          <span>+{formatMoney(quote.surcharge.amount)}</span>
                         </div>
                       )}
                     </>
@@ -2077,31 +2078,31 @@ export default function VenuePublic() {
                       {appliedDiscount && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, color: '#16a34a', fontSize: 13 }}>
                           <span>🏷️ {appliedDiscount.description}</span>
-                          <span>-${appliedDiscount.amount.toFixed(2)}</span>
+                          <span>-{formatMoney(appliedDiscount.amount)}</span>
                         </div>
                       )}
                       {!appliedDiscount && happyHourDiscountAmount > 0 && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, color: '#16a34a', fontSize: 13 }}>
                           <span>⚡ Happy Hour discount</span>
-                          <span>-${happyHourDiscountAmount.toFixed(2)}</span>
+                          <span>-{formatMoney(happyHourDiscountAmount)}</span>
                         </div>
                       )}
                       {appliedGiftDiscount > 0 && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, color: '#16a34a', fontSize: 13 }}>
                           <span>🎁 Gift card</span>
-                          <span>-${appliedGiftDiscount.toFixed(2)}</span>
+                          <span>-{formatMoney(appliedGiftDiscount)}</span>
                         </div>
                       )}
                       {loyaltyDiscount > 0 && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, color: '#d97706', fontSize: 13 }}>
                           <span>⭐ Loyalty points ({redeemPoints} pts)</span>
-                          <span>-${loyaltyDiscount.toFixed(2)}</span>
+                          <span>-{formatMoney(loyaltyDiscount)}</span>
                         </div>
                       )}
                       {isPublicHoliday && surchargeAmount > 0 && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', color: '#92400e', fontSize: '13px', marginBottom: 6 }}>
                           <span>🎉 Public Holiday Surcharge ({surchargePercent}%)</span>
-                          <span>+${surchargeAmount.toFixed(2)}</span>
+                          <span>+{formatMoney(surchargeAmount)}</span>
                         </div>
                       )}
                     </>
@@ -2109,12 +2110,12 @@ export default function VenuePublic() {
                   {tipAmount > 0 && (
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, color: '#5E5E5E', fontSize: 13 }}>
                       <span>Tip 🙏</span>
-                      <span>+${tipAmount.toFixed(2)}</span>
+                      <span>+{formatMoney(tipAmount)}</span>
                     </div>
                   )}
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16, fontSize: 18, fontWeight: 700 }}>
                     <span>Total</span>
-                    <span>${orderTotal.toFixed(2)}</span>
+                    <span>{formatMoney(orderTotal)}</span>
                   </div>
                   <button
                     onClick={handlePlaceOrder}
@@ -2164,7 +2165,7 @@ export default function VenuePublic() {
             <ShoppingBag size={18} />
             <span>{cartCount} item{cartCount !== 1 ? 's' : ''} · View Cart</span>
           </span>
-          <span>${cartTotal.toFixed(2)}</span>
+          <span>{formatMoney(cartTotal)}</span>
         </button>
       )}
 
@@ -2380,7 +2381,7 @@ export default function VenuePublic() {
                   borderRadius: 10, padding: '10px 14px', minWidth: 150, maxWidth: 200,
                 }}>
                   <div style={{ fontSize: 12, fontWeight: 600, color: '#181818', marginBottom: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fav.label}</div>
-                  <div style={{ fontSize: 11, color: '#5E8B8B', marginBottom: 8 }}>${Number(fav.totalAmount).toFixed(2)}</div>
+                  <div style={{ fontSize: 11, color: '#5E8B8B', marginBottom: 8 }}>{formatMoney(Number(fav.totalAmount))}</div>
                   <button
                     onClick={() => {
                       try {
@@ -2579,7 +2580,7 @@ export default function VenuePublic() {
                           ))}
                         </ul>
                       )}
-                      <div style={{ fontWeight: 700, fontSize: 16, color: accentColor }}>${Number(bundle.bundlePrice).toFixed(2)}</div>
+                      <div style={{ fontWeight: 700, fontSize: 16, color: accentColor }}>{formatMoney(Number(bundle.bundlePrice))}</div>
                     </div>
                     <button
                       onClick={() => addBundleToCart({ id: bundle.id, name: bundle.name, bundlePrice: Number(bundle.bundlePrice) })}
@@ -2749,7 +2750,7 @@ export default function VenuePublic() {
                   {createGiftCardCheckout.isPending
                     ? 'Redirecting…'
                     : giftCardAmount && Number(giftCardAmount) >= 5
-                      ? `Pay $${Number(giftCardAmount).toFixed(2)} with Stripe`
+                      ? `Pay ${formatMoney(Number(giftCardAmount))} with Stripe`
                       : 'Choose an amount to continue'}
                 </button>
               </div>
@@ -2772,7 +2773,7 @@ export default function VenuePublic() {
                     Coffee Pass
                   </div>
                   <div style={{ fontWeight: 700, fontSize: 15, color: '#09090B', letterSpacing: '-0.02em' }}>
-                    {(passConfigQuery.data as { name?: string }).name || 'Coffee Pass'} — ${Number((passConfigQuery.data as { price?: number }).price ?? 0).toFixed(2)}
+                    {(passConfigQuery.data as { name?: string }).name || 'Coffee Pass'} — {formatMoney(Number((passConfigQuery.data as { price?: number }).price ?? 0))}
                   </div>
                   <div style={{ fontSize: 12, color: '#71717A', marginTop: 2 }}>
                     {(passConfigQuery.data as { totalCredits?: number }).totalCredits ?? ''} drinks included
@@ -2849,7 +2850,7 @@ export default function VenuePublic() {
                   >
                     {createPassCheckout.isPending
                       ? 'Redirecting…'
-                      : `Pay $${Number((passConfigQuery.data as { price?: number }).price ?? 0).toFixed(2)} with Stripe`}
+                      : `Pay ${formatMoney(Number((passConfigQuery.data as { price?: number }).price ?? 0))} with Stripe`}
                   </button>
                 </div>
               )}
