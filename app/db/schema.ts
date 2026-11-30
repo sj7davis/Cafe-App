@@ -532,6 +532,16 @@ export const waitlistEntries = pgTable("waitlist_entries", {
 });
 
 // ─── Webhook Subscriptions (Zapier/custom integrations) ───
+// ─── Stripe checkout sessions already fulfilled ───
+// Stripe redelivers webhooks (retries, timeouts). The webhook claims a session
+// id here first, so a second delivery can't create a duplicate order, gift
+// card or pass — and unlike the old in-memory set, it survives restarts.
+export const stripeSessionClaims = pgTable("stripe_session_claims", {
+  sessionId: varchar("session_id", { length: 100 }).primaryKey(),
+  kind: varchar("kind", { length: 16 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const webhookSubscriptions = pgTable("webhook_subscriptions", {
   id: serial("id").primaryKey(),
   venueId: bigint("venue_id", { mode: "number" }).notNull().references(() => venues.id),
