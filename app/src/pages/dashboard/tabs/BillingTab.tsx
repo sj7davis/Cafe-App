@@ -140,7 +140,7 @@ export function BillingTab() {
                 </li>
               ))}
             </ul>
-            <button onClick={() => changeTier.mutate({ token, tier: key as any })} disabled={status?.tier === key || changeTier.isPending} className="w-full py-3 font-button" style={{ background: status?.tier === key ? '#5E8B5E' : '#181818', color: '#F3F2EE', fontSize: '0.75rem' }}>
+            <button onClick={() => changeTier.mutate({ token, tier: key as any })} disabled={status?.tier === key || changeTier.isPending} className="w-full py-3 font-button" style={{ background: status?.tier === key ? '#5E8B5E' : 'var(--op-btn-bg)', color: status?.tier === key ? '#F3F2EE' : 'var(--op-btn-text)', fontSize: '0.75rem' }}>
               {changeTier.isPending ? 'Updating...' : status?.tier === key ? 'Current Plan' : `Switch to ${tier.name}`}
             </button>
           </div>

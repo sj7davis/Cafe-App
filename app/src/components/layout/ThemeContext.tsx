@@ -31,6 +31,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme]);
 
+  // The theme belongs to the operator dashboard only — clear it on the way out
+  // so a dark dashboard doesn't bleed into the customer pages (same SPA tab).
+  useEffect(() => () => document.documentElement.removeAttribute('data-theme'), []);
+
   function toggleTheme() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   }

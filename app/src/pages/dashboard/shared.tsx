@@ -498,7 +498,7 @@ export function TabletPinSection({ venue, token, inputCls, inputStyle }: { venue
     <div className="border p-6" style={{ borderColor: 'var(--op-border-soft)' }}>
       <h2 style={{ fontWeight: 400, fontSize: '1rem', textTransform: 'uppercase', color: 'var(--op-text)', marginBottom: '0.5rem' }}>Tablet / iPad POS</h2>
       <p style={{ fontSize: '0.8125rem', color: 'var(--op-text-secondary)', marginBottom: '1rem', lineHeight: 1.5 }}>
-        Open <span style={{ fontFamily: 'Geist Mono', fontSize: 12, background: 'rgba(24,24,24,0.06)', padding: '2px 6px', borderRadius: 3 }}>{tabletUrl}</span> on any iPad or tablet. Staff enter this PIN to access the counter view.
+        Open <span style={{ fontFamily: 'Geist Mono', fontSize: 12, background: 'var(--op-border-soft)', padding: '2px 6px', borderRadius: 3 }}>{tabletUrl}</span> on any iPad or tablet. Staff enter this PIN to access the counter view.
       </p>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' as const }}>
         <div>
@@ -577,7 +577,7 @@ export function SortableMenuRow({
         {item.image ? (
           <img src={item.image} alt={item.name} style={{ width: 52, height: 52, objectFit: 'cover', borderRadius: 6, flexShrink: 0 }} />
         ) : (
-          <div style={{ width: 52, height: 52, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(24,24,24,0.04)', borderRadius: 6, border: '1px dashed var(--op-border-mid)' }}>
+          <div style={{ width: 52, height: 52, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--op-border-soft)', borderRadius: 6, border: '1px dashed var(--op-border-mid)' }}>
             <Coffee size={18} style={{ color: 'var(--op-text-muted)' }} />
           </div>
         )}
@@ -652,7 +652,7 @@ export function SortableMenuRow({
       {openModifiers.has(item.id) && <ModifiersPanel menuItemId={item.id} venueId={venue.id} token={token} />}
 
       {deleteConfirm === item.id && (
-        <div className="p-4 border-x border-b" style={{ borderColor: 'var(--op-border-mid)', background: '#F3F2EE' }}>
+        <div className="p-4 border-x border-b" style={{ borderColor: 'var(--op-border-mid)', background: 'var(--op-card-hover)' }}>
           <p style={{ fontSize: '0.8125rem', color: 'var(--op-text)', marginBottom: 12 }}>Delete this item? Orders referencing it will be preserved.</p>
           <div className="flex items-center gap-3">
             <button onClick={() => deleteMutation.mutate({ token, menuItemId: item.id })} disabled={deleteMutation.isPending} className="px-4 py-2 font-button flex items-center gap-2" style={{ background: '#B85450', color: '#F3F2EE', fontSize: '0.75rem' }}>
@@ -692,7 +692,7 @@ function ModifiersPanel({ menuItemId, venueId, token }: { menuItemId: number; ve
     .filter(o => o.name);
 
   return (
-    <div className="p-4 border-x border-b" style={{ borderColor: 'var(--op-border-mid)', background: '#F3F2EE' }}>
+    <div className="p-4 border-x border-b" style={{ borderColor: 'var(--op-border-mid)', background: 'var(--op-card-hover)' }}>
       <p className="font-data" style={{ fontSize: '0.625rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--op-text-secondary)', marginBottom: 10 }}>Modifier Groups</p>
 
       {isLoading ? (

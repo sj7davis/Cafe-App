@@ -123,7 +123,7 @@ export function AllVenuesTab() {
                     </a>
                   </div>
                   {stats ? (
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
                         <span style={monoLabel}>Revenue</span>
                         <span style={{ fontWeight: 500, fontSize: '0.9375rem', color: 'var(--op-text)' }}>{formatMoney(Number(stats.revenue ?? 0))}</span>

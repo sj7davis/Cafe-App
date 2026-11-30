@@ -219,7 +219,7 @@ export function OverviewTab({ venue, owner, setActiveTab }: { venue: any; owner:
 
         {summaryLoading && (
           <div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 24 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10, marginBottom: 24 }}>
               {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-16 w-full" />)}
             </div>
             <Skeleton className="h-4 w-32 mb-3" />
@@ -232,7 +232,7 @@ export function OverviewTab({ venue, owner, setActiveTab }: { venue: any; owner:
         {!summaryLoading && summary && (
           <div>
             {/* Stat pills */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 24 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 10, marginBottom: 24 }}>
               {[
                 { label: 'Total Orders', value: summary.orderCount ?? 0,                          prefix: '',  color: '#5E8B8B' },
                 { label: 'Completed',    value: summary.completedCount ?? 0,                       prefix: '',  color: '#3D9A6E' },

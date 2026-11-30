@@ -127,3 +127,10 @@
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
+
+/* Dark operator dashboard: the page behind the app must go dark too (it showed
+   as a light strip on overscroll and around modals). Unlayered on purpose. */
+[data-theme="dark"] body {
+  background: var(--op-bg);
+  color: var(--op-text);
+}

@@ -400,7 +400,7 @@ export function WebsiteTab({ venue }: { venue: any }) {
                             setEditingId(null);
                             setSaveMsg('Template applied — click Publish to go live');
                           }}
-                          style={{ flexShrink: 0, padding: '7px 16px', background: isActive ? '#5E8B8B' : 'var(--op-text)', color: '#fff', border: 'none', borderRadius: 7, fontSize: 12, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' as const }}
+                          style={{ flexShrink: 0, padding: '7px 16px', background: isActive ? '#5E8B8B' : 'var(--op-btn-bg)', color: isActive ? '#fff' : 'var(--op-btn-text)', border: 'none', borderRadius: 7, fontSize: 12, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' as const }}
                         >
                           {isActive ? '✓ Active' : 'Use Template'}
                         </button>
