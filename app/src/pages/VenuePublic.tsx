@@ -24,6 +24,7 @@ const MENU_SECTIONS: { category: string; label: string; icon: LucideIcon }[] = [
 ];
 
 // ─── Hours parsing helpers ───────────────────────────────────────────────────
+import { pickupSlots, formatMinutes } from '@contracts/opening-hours';
 import { getOpenStatus, cartKey, isWithinHappyHour, renderWebsiteBlocks, type CartItem } from './venue-public/helpers';
 import { OrderAgainRow, ModifierModal, SplitBillPanel, MenuCard } from './venue-public/components';
 
@@ -725,7 +726,7 @@ export default function VenuePublic() {
     if (tableNumber) notesParts.push(`Table: ${tableNumber}`);
     const resolvedPickupTime = orderType === 'dine-in'
       ? 'Now'
-      : pickupMode === 'asap'
+      : pickupMode === 'asap' && openStatus?.isOpen !== false
         ? 'ASAP'
         : scheduleSlot
           ? `${scheduleDay === 'today' ? 'Today' : 'Tomorrow'} at ${scheduleSlot}`
@@ -1670,23 +1671,34 @@ export default function VenuePublic() {
                         Pickup time
                       </label>
                       <div style={{ display: 'flex', gap: 8, marginBottom: pickupMode === 'schedule' ? 10 : 0 }}>
-                        {(['asap', 'schedule'] as const).map(mode => (
-                          <button
-                            key={mode}
-                            onClick={() => setPickupMode(mode)}
-                            style={{
-                              flex: 1, padding: '8px 0', borderRadius: 8,
-                              border: pickupMode === mode ? 'none' : '1px solid rgba(24,24,24,0.12)',
-                              background: pickupMode === mode ? '#181818' : '#fff',
-                              color: pickupMode === mode ? '#F3F2EE' : '#181818',
-                              fontSize: 13, fontWeight: 600, cursor: 'pointer',
-                            }}
-                          >
-                            {mode === 'asap' ? 'ASAP' : 'Schedule'}
-                          </button>
-                        ))}
+                        {(['asap', 'schedule'] as const).map(mode => {
+                          // Can't order "ASAP" while the cafe is closed — only schedule.
+                          const disabled = mode === 'asap' && openStatus?.isOpen === false;
+                          const closedNow = openStatus?.isOpen === false;
+                          const active = closedNow ? mode === 'schedule' : pickupMode === mode;
+                          return (
+                            <button
+                              key={mode}
+                              onClick={() => setPickupMode(mode)}
+                              disabled={disabled}
+                              style={{
+                                flex: 1, padding: '8px 0', borderRadius: 8,
+                                border: active ? 'none' : '1px solid rgba(24,24,24,0.12)',
+                                background: active ? '#181818' : '#fff',
+                                color: active ? '#F3F2EE' : '#181818',
+                                fontSize: 13, fontWeight: 600, cursor: disabled ? 'not-allowed' : 'pointer',
+                                opacity: disabled ? 0.45 : 1,
+                              }}
+                            >
+                              {mode === 'asap' ? 'ASAP' : 'Schedule'}
+                            </button>
+                          );
+                        })}
                       </div>
-                      {pickupMode === 'schedule' && (
+                      {openStatus?.isOpen === false && (
+                        <p style={{ fontSize: 12, color: '#92400e', margin: '0 0 8px' }}>{openStatus.label} — schedule a pickup below.</p>
+                      )}
+                      {(pickupMode === 'schedule' || openStatus?.isOpen === false) && (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                           <div style={{ display: 'flex', gap: 8 }}>
                             {(['today', 'tomorrow'] as const).map(day => (
@@ -1713,19 +1725,13 @@ export default function VenuePublic() {
                           >
                             <option value="">Select a time…</option>
                             {(() => {
-                              const slots: string[] = [];
+                              // Only times the cafe is open (the server enforces the same).
                               const now = new Date();
-                              let startMin = now.getHours() * 60 + now.getMinutes() + 30;
-                              // round up to next 15-min slot
-                              startMin = Math.ceil(startMin / 15) * 15;
-                              const endMin = startMin + 8 * 60;
-                              for (let m = startMin; m <= endMin; m += 15) {
-                                const h = Math.floor(m / 60) % 24;
-                                const min = m % 60;
-                                const suffix = h >= 12 ? 'pm' : 'am';
-                                const displayH = h > 12 ? h - 12 : h === 0 ? 12 : h;
-                                slots.push(min === 0 ? `${displayH}${suffix}` : `${displayH}:${String(min).padStart(2, '0')}${suffix}`);
-                              }
+                              const isToday = scheduleDay === 'today';
+                              const weekday = (now.getDay() + (isToday ? 0 : 1)) % 7;
+                              const fromMin = isToday ? now.getHours() * 60 + now.getMinutes() + 15 : 0;
+                              const slots = pickupSlots(venue, weekday, fromMin).map(formatMinutes);
+                              if (slots.length === 0) return <option value="" disabled>Closed {isToday ? 'for the rest of today' : 'tomorrow'}</option>;
                               return slots.map(s => <option key={s} value={s}>{s}</option>);
                             })()}
                           </select>
