@@ -138,7 +138,7 @@ export function CateringTab({ venueId: _venueId }: { venueId: number }) {
                   <select
                     value=""
                     onChange={(e) => { if (e.target.value) { setEditingId(req.id); setPendingStatus(e.target.value); } }}
-                    style={{ padding: '6px 10px', border: '1px solid var(--op-border-strong)', background: '#F3F2EE', fontSize: '0.8125rem', color: 'var(--op-text)', cursor: 'pointer' }}
+                    style={{ padding: '6px 10px', border: '1px solid var(--op-border-strong)', background: 'var(--op-stat-bg)', fontSize: '0.8125rem', color: 'var(--op-text)', cursor: 'pointer' }}
                   >
                     <option value="">Update status…</option>
                     {CATERING_STATUS_NEXT[req.status]?.map((s) => (

@@ -29,7 +29,7 @@ export function SetupChecklist({ steps, onDismiss }: Props) {
 
   return (
     <div style={{
-      background: '#fff',
+      background: 'var(--op-card-bg)',
       borderRadius: 14,
       border: '1px solid var(--op-card-border)',
       marginBottom: 24,

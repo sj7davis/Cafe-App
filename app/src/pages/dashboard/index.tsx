@@ -14,6 +14,7 @@ import { Settings, CreditCard, Coffee, Link2, Loader2,
   Bell, CalendarDays, Clock, Package, RotateCcw, Trash2, Search,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
+import { formatMoney } from '@/lib/format';
 import { ThemeProvider } from '@/components/layout/ThemeContext';
 import type { SidebarNavGroup } from '@/components/layout/SidebarNav';
 import { CommandPalette } from '@/components/CommandPalette';
@@ -143,7 +144,7 @@ export default function OwnerDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center" style={{ background: '#F3F2EE' }}>
+      <div className="min-h-[100dvh] flex items-center justify-center" style={{ background: 'var(--op-bg)' }}>
         <Loader2 size={32} className="animate-spin" style={{ color: 'var(--op-text)' }} />
       </div>
     );
@@ -151,7 +152,7 @@ export default function OwnerDashboard() {
 
   if (!owner || !venue) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center" style={{ background: '#F3F2EE' }}>
+      <div className="min-h-[100dvh] flex items-center justify-center" style={{ background: 'var(--op-bg)' }}>
         <div className="text-center">
           <Shield size={40} style={{ color: '#B85450' }} className="mx-auto mb-4" />
           <h1 style={{ fontWeight: 400, fontSize: '1.25rem', textTransform: 'uppercase', color: 'var(--op-text)', marginBottom: '0.5rem' }}>Login Required</h1>
@@ -239,7 +240,7 @@ export default function OwnerDashboard() {
                         <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--op-text,#09090B)' }}>#{order.orderNumber}</span>
                         <span style={{ fontSize: 11, color: 'var(--op-text-secondary,#71717A)', marginLeft: 8 }}>{order.status}</span>
                       </div>
-                      <span style={{ fontSize: 12, fontFamily: 'monospace', color: 'var(--op-text,#09090B)' }}>${order.totalAmount}</span>
+                      <span style={{ fontSize: 12, fontFamily: 'monospace', color: 'var(--op-text,#09090B)' }}>{formatMoney(order.totalAmount)}</span>
                     </div>
                   )) : (
                     <p style={{ fontSize: 12, color: 'var(--op-text-secondary,#71717A)', textAlign: 'center', padding: '8px 0' }}>No recent orders</p>
@@ -247,19 +248,19 @@ export default function OwnerDashboard() {
                 </div>
               )}
             </div>
-            <a href={`/v/${venue.slug}`} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 7, border: '1px solid var(--op-card-border,#E4E4E7)', background: 'transparent', fontSize: 12, fontWeight: 500, color: 'var(--op-text-secondary,#71717A)', textDecoration: 'none' }}>
-              <Globe size={13} /> View Site
+            <a href={`/v/${venue.slug}`} target="_blank" rel="noopener noreferrer" aria-label="View your site" title="View your site" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 7, border: '1px solid var(--op-card-border,#E4E4E7)', background: 'transparent', fontSize: 12, fontWeight: 500, color: 'var(--op-text-secondary,#71717A)', textDecoration: 'none' }}>
+              <Globe size={13} /> <span className="hidden lg:inline">View Site</span>
             </a>
-            <a href={`/book/${venue.slug}`} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 7, border: '1px solid var(--op-card-border,#E4E4E7)', background: 'transparent', fontSize: 12, fontWeight: 500, color: 'var(--op-text-secondary,#71717A)', textDecoration: 'none' }}>
-              <MapPin size={13} /> Bookings
+            <a href={`/book/${venue.slug}`} target="_blank" rel="noopener noreferrer" aria-label="Bookings page" title="Bookings page" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 7, border: '1px solid var(--op-card-border,#E4E4E7)', background: 'transparent', fontSize: 12, fontWeight: 500, color: 'var(--op-text-secondary,#71717A)', textDecoration: 'none' }}>
+              <MapPin size={13} /> <span className="hidden lg:inline">Bookings</span>
             </a>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 4px 4px', borderRadius: 8, border: '1px solid var(--op-card-border,#E4E4E7)', background: 'transparent', cursor: 'default' }}>
               <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'var(--op-sidebar,#18181B)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <span style={{ fontSize: 11, fontWeight: 700, color: '#fff' }}>{(owner.name || owner.email || 'U').charAt(0).toUpperCase()}</span>
               </div>
-              <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--op-text,#09090B)', maxWidth: 100, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{owner.name || owner.email}</span>
+              <span className="hidden lg:inline" style={{ fontSize: 12, fontWeight: 500, color: 'var(--op-text,#09090B)', maxWidth: 100, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{owner.name || owner.email}</span>
             </div>
-            <button onClick={logout} title="Sign out" style={{ width: 34, height: 34, borderRadius: 8, border: '1px solid var(--op-card-border,#E4E4E7)', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--op-text-secondary,#71717A)', transition: 'all 0.12s' }}
+            <button onClick={logout} title="Sign out" aria-label="Sign out" style={{ width: 34, height: 34, borderRadius: 8, border: '1px solid var(--op-card-border,#E4E4E7)', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--op-text-secondary,#71717A)', transition: 'all 0.12s' }}
               onMouseEnter={e => { e.currentTarget.style.background = '#FEE2E2'; e.currentTarget.style.borderColor = '#FECACA'; e.currentTarget.style.color = '#DC2626'; }}
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'var(--op-card-border,#E4E4E7)'; e.currentTarget.style.color = 'var(--op-text-secondary,#71717A)'; }}
             >
@@ -268,7 +269,7 @@ export default function OwnerDashboard() {
           </>
         }
       >
-        <div style={{ padding: '28px 32px', maxWidth: 1280, margin: '0 auto' }}>
+        <div className="px-4 py-5 md:px-8 md:py-7" style={{ maxWidth: 1280, margin: '0 auto' }}>
           {activeTab === 'overview' && <OverviewTab venue={venue} owner={owner} setActiveTab={setActiveTab} />}
           {activeTab === 'analytics' && <AnalyticsTab onUpgrade={() => setActiveTab('billing')} />}
           {activeTab === 'pl' && venue && <PLTab venue={venue} />}
