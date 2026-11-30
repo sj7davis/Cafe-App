@@ -13,7 +13,7 @@ import { verifyUberEatsSignature, verifyDoorDashAuth, verifyMenulogSecret } from
 import { checkRateLimit, getClientIp } from "./lib/rate-limit";
 import { addSseClient, removeSseClient, broadcastToVenue } from "./lib/sse-store";
 import { getDb } from "./queries/connection";
-import { venues, venueOwners, orders, orderItems, discountCodes, loyaltyAccounts, loyaltyTransactions, customerAccounts, customerPreferences, abandonedCarts, xeroConnections, reservations, deliveryOrders, inventory, menuItems, giftCards, subscriptionPasses, pushSubscriptions, recurringOrders } from "@db/schema";
+import { venues, venueOwners, orders, orderItems, discountCodes, loyaltyAccounts, loyaltyTransactions, customerAccounts, customerPreferences, abandonedCarts, xeroConnections, reservations, deliveryOrders, inventory, menuItems, giftCards, subscriptionPasses, pushSubscriptions, recurringOrders, stripeSessionClaims } from "@db/schema";
 import { eq, and, gte, isNull, lte, sql } from "drizzle-orm";
 import { sendEmail, escapeHtml, unsubscribeFooter, verifyUnsubscribe } from "./lib/email";
 import { localDateTime, startOfLocalDay, timezoneForState, zonedTimeToUtc } from "./lib/au-holidays";
@@ -480,10 +480,6 @@ const honoListener = getRequestListener(app.fetch);
 const port = env.port;
 
 // ─── Stripe webhook handler ───────────────────────────────────────────────
-// In-memory idempotency guard for gift-card / pass sessions (no stripeSessionId
-// column on those tables this phase — T-08-06 accept).
-// Cleared on process restart; Stripe re-delivery is rare for completed events.
-const processedGiftPassSessions = new Set<string>();
 
 // Must read raw body before any JSON parse; Stripe verifies the raw bytes.
 async function handleStripeWebhook(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -497,6 +493,9 @@ async function handleStripeWebhook(req: IncomingMessage, res: ServerResponse): P
     return;
   }
 
+  // Set once this delivery has claimed a checkout session; released on failure
+  // so Stripe's retry can fulfil it.
+  let claimedSessionId: string | null = null;
   try {
     const { default: Stripe } = await import("stripe");
     const stripe = new Stripe(env.stripeSecretKey, { apiVersion: "2026-04-22.dahlia" });
@@ -513,11 +512,17 @@ async function handleStripeWebhook(req: IncomingMessage, res: ServerResponse): P
         const db = getDb();
         const kind: string = meta.kind ?? "order"; // default to order for backwards compat
 
+        // Durable idempotency: first delivery claims the session, repeats stop here.
+        const claimed = await db.insert(stripeSessionClaims)
+          .values({ sessionId: session.id, kind })
+          .onConflictDoNothing()
+          .returning({ sessionId: stripeSessionClaims.sessionId });
+        if (!claimed[0]) { res.writeHead(200); res.end("already processed"); return; }
+        claimedSessionId = session.id;
+
         // ── Gift Card fulfillment (PAY-03) ─────────────────────────────────────
         if (kind === "gift_card") {
-          // In-memory idempotency guard (T-08-06 accept — no stripeSessionId on giftCards)
-          if (!processedGiftPassSessions.has(session.id)) {
-            processedGiftPassSessions.add(session.id);
+          {
             const amountDollars = ((session.amount_total ?? 0) / 100).toFixed(2);
             const code = randomBytes(8).toString("base64url").toUpperCase().slice(0, 12);
             await db.insert(giftCards).values({
@@ -563,8 +568,7 @@ ${meta.message ? `<blockquote style="border-left:3px solid #5E8B8B;padding-left:
 
         // ── Subscription Pass fulfillment (PAY-04) ────────────────────────────
         else if (kind === "pass") {
-          if (!processedGiftPassSessions.has(session.id)) {
-            processedGiftPassSessions.add(session.id);
+          {
             const totalCredits = Number(meta.totalCredits ?? 0);
             await db.insert(subscriptionPasses).values({
               venueId,
@@ -811,13 +815,22 @@ ${meta.message ? `<blockquote style="border-left:3px solid #5E8B8B;padding-left:
     if (event.type === "invoice.payment_failed") {
       const invoice = event.data.object as any;
       console.warn(`[Stripe] Payment failed for subscription ${invoice.subscription} — customer ${invoice.customer}`);
-      // Optionally: update subscriptionStatus to 'past_due' here
+      // Flag the venue so billing shows it; Stripe's own retries/dunning then
+      // either recover it (subscription.updated → active) or cancel it.
+      const subId = typeof invoice.subscription === "string" ? invoice.subscription : invoice.subscription?.id;
+      if (subId) {
+        await getDb().update(venues).set({ subscriptionStatus: "past_due", updatedAt: new Date() })
+          .where(eq(venues.stripeSubscriptionId, subId));
+      }
     }
 
     res.writeHead(200);
     res.end("ok");
   } catch (err) {
     console.error("Stripe webhook error:", err);
+    if (claimedSessionId) {
+      await getDb().delete(stripeSessionClaims).where(eq(stripeSessionClaims.sessionId, claimedSessionId)).catch(() => {});
+    }
     res.writeHead(400);
     res.end("Webhook error");
   }
