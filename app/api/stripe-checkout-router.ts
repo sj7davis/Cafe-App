@@ -8,6 +8,7 @@ import Stripe from "stripe";
 import { env } from "./lib/env";
 import { randomBytes } from "crypto";
 import { priceCart } from "./lib/cart-pricing";
+import { assertCanFulfil } from "./lib/order-timing";
 import { applyRedemptions } from "./lib/redemptions";
 import { broadcastToVenue } from "./lib/sse-store";
 
@@ -138,6 +139,7 @@ export const stripeCheckoutRouter = createRouter({
   })).mutation(async ({ input }) => {
     const db = getDb();
     const venue = await loadOrderableVenue(input.venueId);
+    assertCanFulfil(venue, input.pickupTime);
     const quote = await priceCart(db, venue, input);
 
     const noteParts = [input.orderNote?.trim()];

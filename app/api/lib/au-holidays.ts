@@ -147,3 +147,8 @@ export function zonedTimeToUtc(date: string, time: string, timeZone: string): Da
 export function startOfLocalDay(now: Date, timeZone: string): Date {
   return zonedTimeToUtc(localDateTime(now, timeZone).date, "00:00", timeZone);
 }
+
+/** Weekday (0 = Sunday) of a local "YYYY-MM-DD" date. */
+export function weekdayOf(date: string): number {
+  return new Date(`${date}T12:00:00Z`).getUTCDay();
+}

@@ -1,81 +1,29 @@
 // Opening-hours / cart / formatting helpers + website block renderer for VenuePublic.
 
 
-// ─── Hours parsing helpers ───────────────────────────────────────────────────
-
-export function parseHourValue(raw: string): number | null {
-  try {
-    const clean = raw.trim().toLowerCase().replace(/\s/g, '');
-    const ampm = clean.includes('am') ? 'am' : clean.includes('pm') ? 'pm' : null;
-    if (!ampm) return null;
-    const numPart = clean.replace('am', '').replace('pm', '');
-    const [hStr, mStr] = numPart.split(':');
-    let h = parseInt(hStr, 10);
-    const m = mStr ? parseInt(mStr, 10) : 0;
-    if (isNaN(h)) return null;
-    if (ampm === 'pm' && h !== 12) h += 12;
-    if (ampm === 'am' && h === 12) h = 0;
-    return h * 60 + m;
-  } catch {
-    return null;
-  }
-}
-
-export function parseOpenClose(hoursStr: string): { openMin: number; closeMin: number } | null {
-  try {
-    const parts = hoursStr.split(/[–—-]/);
-    if (parts.length < 2) return null;
-    const openMin = parseHourValue(parts[0].trim());
-    const closeMin = parseHourValue(parts[1].trim());
-    if (openMin === null || closeMin === null) return null;
-    return { openMin, closeMin };
-  } catch {
-    return null;
-  }
-}
-
-export function formatMinutes(totalMin: number): string {
-  const h = Math.floor(totalMin / 60);
-  const m = totalMin % 60;
-  const suffix = h >= 12 ? 'pm' : 'am';
-  const displayH = h > 12 ? h - 12 : h === 0 ? 12 : h;
-  return m === 0 ? `${displayH}${suffix}` : `${displayH}:${String(m).padStart(2, '0')}${suffix}`;
-}
+// ─── Opening hours (shared with the server's order check) ─────────────────────
+import { hoursForWeekday, formatMinutes } from '@contracts/opening-hours';
+export { formatMinutes };
 
 export function getOpenStatus(venue: {
   hoursWeekday?: string | null;
   hoursSaturday?: string | null;
   hoursSunday?: string | null;
 }): { isOpen: boolean; label: string } | null {
-  try {
-    const now = new Date();
-    const day = now.getDay();
-    const currentMin = now.getHours() * 60 + now.getMinutes();
-
-    let hoursStr: string | null | undefined;
-    if (day === 0) hoursStr = venue.hoursSunday;
-    else if (day === 6) hoursStr = venue.hoursSaturday;
-    else hoursStr = venue.hoursWeekday;
-
-    if (!hoursStr) return null;
-    const parsed = parseOpenClose(hoursStr);
-    if (!parsed) return null;
-
-    if (currentMin >= parsed.openMin && currentMin < parsed.closeMin) {
-      return { isOpen: true, label: `Open now · closes at ${formatMinutes(parsed.closeMin)}` };
-    } else {
-      const nextDay = (day + 1) % 7;
-      let nextHoursStr: string | null | undefined;
-      if (nextDay === 0) nextHoursStr = venue.hoursSunday;
-      else if (nextDay === 6) nextHoursStr = venue.hoursSaturday;
-      else nextHoursStr = venue.hoursWeekday;
-      const nextParsed = nextHoursStr ? parseOpenClose(nextHoursStr) : null;
-      const nextLabel = nextParsed ? ` · opens tomorrow at ${formatMinutes(nextParsed.openMin)}` : '';
-      return { isOpen: false, label: `Closed${nextLabel}` };
-    }
-  } catch {
-    return null;
+  const now = new Date();
+  const day = now.getDay();
+  const currentMin = now.getHours() * 60 + now.getMinutes();
+  const today = hoursForWeekday(venue, day);
+  if (today === null) return null;
+  if (today !== 'closed' && currentMin >= today.openMin && currentMin < today.closeMin) {
+    return { isOpen: true, label: `Open now · closes at ${formatMinutes(today.closeMin)}` };
   }
+  if (today !== 'closed' && currentMin < today.openMin) {
+    return { isOpen: false, label: `Closed · opens at ${formatMinutes(today.openMin)}` };
+  }
+  const tomorrow = hoursForWeekday(venue, (day + 1) % 7);
+  const nextLabel = tomorrow && tomorrow !== 'closed' ? ` · opens tomorrow at ${formatMinutes(tomorrow.openMin)}` : '';
+  return { isOpen: false, label: `Closed${nextLabel}` };
 }
 
 // ─── Countdown helper ─────────────────────────────────────────────────────────
