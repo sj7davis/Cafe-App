@@ -18,6 +18,7 @@ import {
   Table, TableHeader, TableBody, TableRow, TableHead, TableCell,
 } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
+import { formatMoney } from '@/lib/format';
 
 /** Card shell used for every analytics section — structural shadcn Card,
  * colored via the app's --op-* tokens (shadcn's own --card/--border tokens
@@ -200,7 +201,7 @@ export function AnalyticsTab({ onUpgrade }: { onUpgrade?: () => void }) {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--op-border-soft)" />
               <XAxis dataKey="date" tick={{ fontFamily: 'Geist Mono', fontSize: 10 }} tickFormatter={(v: string) => v.slice(5)} />
               <YAxis tick={{ fontFamily: 'Geist Mono', fontSize: 10 }} tickFormatter={(v: number) => `$${v}`} />
-              <Tooltip formatter={(v: number) => [`$${Number(v).toFixed(2)}`, 'Revenue']} labelStyle={{ fontFamily: 'Geist Mono', fontSize: 11 }} />
+              <Tooltip formatter={(v: number) => [`${formatMoney(Number(v))}`, 'Revenue']} labelStyle={{ fontFamily: 'Geist Mono', fontSize: 11 }} />
               <Area type="monotone" dataKey="revenue" stroke="#5E8B8B" fill="rgba(94,139,139,0.15)" strokeWidth={2} dot={false} />
             </AreaChart>
           </ResponsiveContainer>
@@ -475,12 +476,12 @@ function AnalyticsExtras({ analyticsRange }: { analyticsRange: number }) {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--op-border-soft)" />
               <XAxis dataKey="date" tick={{ fontFamily: 'Geist Mono', fontSize: 10 }} tickFormatter={(v: string) => v.slice(5)} />
               <YAxis tick={{ fontFamily: 'Geist Mono', fontSize: 10 }} tickFormatter={(v: number) => `$${v}`} />
-              <Tooltip formatter={(v: number) => [`$${Number(v).toFixed(2)}`, 'Predicted']} labelStyle={{ fontFamily: 'Geist Mono', fontSize: 11 }} />
+              <Tooltip formatter={(v: number) => [`${formatMoney(Number(v))}`, 'Predicted']} labelStyle={{ fontFamily: 'Geist Mono', fontSize: 11 }} />
               <Area type="monotone" dataKey="predictedRevenue" stroke="#C4953A" fill="rgba(196,149,58,0.15)" strokeWidth={2} strokeDasharray="6 3" dot={false} />
             </AreaChart>
           </ResponsiveContainer>
           <p className="font-data mt-3" style={{ fontSize: '0.625rem', color: 'var(--op-text-secondary)' }}>
-            Predicted 7-day total: <span style={{ color: 'var(--op-text)', fontWeight: 600 }}>${forecastTotal.toFixed(2)}</span>
+            Predicted 7-day total: <span style={{ color: 'var(--op-text)', fontWeight: 600 }}>{formatMoney(forecastTotal)}</span>
           </p>
         </SectionCard>
       )}
@@ -506,7 +507,7 @@ function AnalyticsExtras({ analyticsRange }: { analyticsRange: number }) {
                     <TableCell className="font-data" style={{ color: 'var(--op-text-secondary)' }}>{idx + 1}</TableCell>
                     <TableCell style={{ fontWeight: 500, color: 'var(--op-text)', whiteSpace: 'normal' }}>{row.name}</TableCell>
                     <TableCell style={{ color: 'var(--op-text)' }}>{row.totalQty}</TableCell>
-                    <TableCell style={{ color: '#5E8B5E' }}>${Number(row.totalRevenue).toFixed(2)}</TableCell>
+                    <TableCell style={{ color: '#5E8B5E' }}>{formatMoney(Number(row.totalRevenue))}</TableCell>
                     <TableCell style={{ color: 'var(--op-text)' }}>{Number(row.revenueShare).toFixed(1)}%</TableCell>
                     <TableCell>
                       <MetricBadge tone={trendTone}>{trendArrow} {Math.abs(trendPct).toFixed(1)}%</MetricBadge>
@@ -548,9 +549,9 @@ function AnalyticsExtras({ analyticsRange }: { analyticsRange: number }) {
           <div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
               {[
-                { label: 'Total Revenue', value: `$${Number((gstSummary as any).totalRevenue ?? 0).toFixed(2)}` },
-                { label: 'GST (1/11th)', value: `$${Number((gstSummary as any).gst ?? 0).toFixed(2)}` },
-                { label: 'Net Ex-GST', value: `$${Number((gstSummary as any).netExGst ?? 0).toFixed(2)}` },
+                { label: 'Total Revenue', value: `${formatMoney(Number((gstSummary as any).totalRevenue ?? 0))}` },
+                { label: 'GST (1/11th)', value: `${formatMoney(Number((gstSummary as any).gst ?? 0))}` },
+                { label: 'Net Ex-GST', value: `${formatMoney(Number((gstSummary as any).netExGst ?? 0))}` },
               ].map(s => (
                 <div key={s.label} className="border p-4" style={statCardStyle}>
                   <span style={monoLabel}>{s.label}</span>
@@ -571,9 +572,9 @@ function AnalyticsExtras({ analyticsRange }: { analyticsRange: number }) {
                   {(gstSummary as any).byPaymentMethod.map((row: any) => (
                     <TableRow key={row.method} style={{ borderColor: 'var(--op-border-soft)' }}>
                       <TableCell style={{ textTransform: 'capitalize', color: 'var(--op-text)' }}>{row.paymentMethod || 'Other'}</TableCell>
-                      <TableCell style={{ color: 'var(--op-text)' }}>${Number(row.revenue).toFixed(2)}</TableCell>
-                      <TableCell style={{ color: '#C4953A' }}>${Number(row.gst).toFixed(2)}</TableCell>
-                      <TableCell style={{ color: '#5E8B5E' }}>${Number(row.netExGst ?? 0).toFixed(2)}</TableCell>
+                      <TableCell style={{ color: 'var(--op-text)' }}>{formatMoney(Number(row.revenue))}</TableCell>
+                      <TableCell style={{ color: '#C4953A' }}>{formatMoney(Number(row.gst))}</TableCell>
+                      <TableCell style={{ color: '#5E8B5E' }}>{formatMoney(Number(row.netExGst ?? 0))}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

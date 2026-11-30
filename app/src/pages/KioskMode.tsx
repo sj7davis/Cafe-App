@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams } from 'react-router'
 import { trpc } from '@/providers/trpc'
 import { Plus, Minus, ShoppingBag, Coffee, Loader2, CheckCircle } from 'lucide-react'
+import { formatMoney } from '@/lib/format';
 
 interface CartItem {
   menuItemId: number
@@ -287,7 +288,7 @@ export default function KioskMode() {
                         </div>
                       )}
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto' }}>
-                        <span style={{ fontSize: '1.4rem', fontWeight: 800, color: accentColor }}>${Number(item.price).toFixed(2)}</span>
+                        <span style={{ fontSize: '1.4rem', fontWeight: 800, color: accentColor }}>{formatMoney(Number(item.price))}</span>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           {qty > 0 && (
                             <>
@@ -361,7 +362,7 @@ export default function KioskMode() {
                   }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontWeight: 600, fontSize: '0.95rem', color: '#181818', marginBottom: 2 }}>{item.name}</div>
-                      <div style={{ fontSize: '0.8rem', color: '#6b7280' }}>${item.price.toFixed(2)} each</div>
+                      <div style={{ fontSize: '0.8rem', color: '#6b7280' }}>{formatMoney(item.price)} each</div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
                       <button
@@ -379,7 +380,7 @@ export default function KioskMode() {
                       </button>
                     </div>
                     <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#181818', minWidth: 52, textAlign: 'right' }}>
-                      ${(item.price * item.quantity).toFixed(2)}
+                      {formatMoney((item.price * item.quantity))}
                     </div>
                   </div>
                 ))}
@@ -418,17 +419,17 @@ export default function KioskMode() {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                 <span style={{ color: '#6b7280', fontSize: '0.95rem' }}>Subtotal</span>
-                <span style={{ fontWeight: 600, fontSize: '0.95rem' }}>${cartTotal.toFixed(2)}</span>
+                <span style={{ fontWeight: 600, fontSize: '0.95rem' }}>{formatMoney(cartTotal)}</span>
               </div>
               {kioskTipAmount > 0 && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                   <span style={{ color: '#6b7280', fontSize: '0.95rem' }}>Tip</span>
-                  <span style={{ fontWeight: 600, fontSize: '0.95rem' }}>+${kioskTipAmount.toFixed(2)}</span>
+                  <span style={{ fontWeight: 600, fontSize: '0.95rem' }}>+{formatMoney(kioskTipAmount)}</span>
                 </div>
               )}
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
                 <span style={{ fontWeight: 700, fontSize: '1.2rem', color: '#181818' }}>Total</span>
-                <span style={{ fontWeight: 800, fontSize: '1.2rem', color: primaryColor }}>${(cartTotal + kioskTipAmount).toFixed(2)}</span>
+                <span style={{ fontWeight: 800, fontSize: '1.2rem', color: primaryColor }}>{formatMoney((cartTotal + kioskTipAmount))}</span>
               </div>
 
               {/* Tip selector */}
@@ -450,7 +451,7 @@ export default function KioskMode() {
                         cursor: 'pointer',
                       }}
                     >
-                      {pct === 0 ? 'No tip' : `${pct}%${pct > 0 ? ` ($${((cartTotal * pct) / 100).toFixed(2)})` : ''}`}
+                      {pct === 0 ? 'No tip' : `${pct}%${pct > 0 ? ` (${formatMoney(((cartTotal * pct) / 100))})` : ''}`}
                     </button>
                   ))}
                   <button
@@ -485,7 +486,7 @@ export default function KioskMode() {
                 )}
                 {kioskTipAmount > 0 && (
                   <p style={{ fontSize: 12, color: '#78716c', marginTop: 6 }}>
-                    Tip: ${kioskTipAmount.toFixed(2)} — 100% goes to the team
+                    Tip: {formatMoney(kioskTipAmount)} — 100% goes to the team
                   </p>
                 )}
               </div>

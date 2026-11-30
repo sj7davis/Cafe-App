@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'react-router';
 import { trpc } from '@/providers/trpc';
 import { Coffee, Plus, Minus, CheckCircle, Clock, X, RefreshCw, Delete } from 'lucide-react';
+import { formatMoney } from '@/lib/format';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 type CartLine = { menuItemId: number; name: string; price: number; quantity: number };
@@ -343,7 +344,7 @@ function TabletMain({ venueId, accentColor, tabletToken }: { venueId: number; ac
                       </div>
                     )}
                     <div style={{ color: '#E2E8F0', fontSize: 13, fontWeight: 600, lineHeight: 1.3, marginBottom: 4 }}>{item.name}</div>
-                    <div style={{ color: accentColor, fontSize: 13, fontWeight: 700 }}>${Number(item.price).toFixed(2)}</div>
+                    <div style={{ color: accentColor, fontSize: 13, fontWeight: 700 }}>{formatMoney(Number(item.price))}</div>
                   </button>
                 );
               })}
@@ -372,7 +373,7 @@ function TabletMain({ venueId, accentColor, tabletToken }: { venueId: number; ac
                           </button>
                           <span style={{ color: '#E2E8F0', fontSize: 13 }}>{line.name}</span>
                         </div>
-                        <span style={{ color: '#94A3B8', fontSize: 13 }}>${(line.price * line.quantity).toFixed(2)}</span>
+                        <span style={{ color: '#94A3B8', fontSize: 13 }}>{formatMoney((line.price * line.quantity))}</span>
                       </div>
                     ))}
                   </div>
@@ -411,7 +412,7 @@ function TabletMain({ venueId, accentColor, tabletToken }: { venueId: number; ac
                         opacity: placeOrder.isPending ? 0.7 : 1,
                       }}
                     >
-                      {placeOrder.isPending ? 'Placing…' : `Place Order · $${cartTotal.toFixed(2)}`}
+                      {placeOrder.isPending ? 'Placing…' : `Place Order · ${formatMoney(cartTotal)}`}
                     </button>
                   </div>
                 </>

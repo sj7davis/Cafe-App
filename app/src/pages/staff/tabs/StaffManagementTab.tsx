@@ -7,6 +7,7 @@ import {
   UserPlus,
   KeyRound,
 } from 'lucide-react';
+import { formatDate } from '@/lib/format';
 
 // ─── Role-based tab definitions ───
 
@@ -187,7 +188,7 @@ export function StaffManagementTab({ venueId: _venueId, isAdmin }: { venueId: nu
                   </div>
                 </td>
                 <td style={{ padding: '14px 16px', color: '#78716c', fontSize: '12px' }}>
-                  {s.lastLoginAt ? new Date(s.lastLoginAt).toLocaleDateString() : 'Never'}
+                  {s.lastLoginAt ? formatDate(new Date(s.lastLoginAt)) : 'Never'}
                 </td>
                 {isAdmin && (
                   <td style={{ padding: '14px 16px' }}>

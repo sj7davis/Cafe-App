@@ -8,6 +8,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 
 import { DS, useFeatureGate, UpgradeGate } from '../shared';
+import { formatDate } from '@/lib/format';
 
 
 export function LoyaltyTab({ venueId: _venueId, onUpgrade }: { venueId: number; onUpgrade?: () => void }) {
@@ -127,7 +128,7 @@ export function LoyaltyTab({ venueId: _venueId, onUpgrade }: { venueId: number; 
                         <td style={{ padding: '10px 10px' }}>
                           <span style={{ padding: '3px 10px', borderRadius: 99, background: tier.bg, color: tier.color, fontSize: 11, fontWeight: 600 }}>{tier.label}</span>
                         </td>
-                        <td style={{ padding: '10px 10px', color: 'var(--op-text-secondary)', fontFamily: 'Geist Mono', fontSize: 11 }}>{a.createdAt ? new Date(a.createdAt).toLocaleDateString() : '—'}</td>
+                        <td style={{ padding: '10px 10px', color: 'var(--op-text-secondary)', fontFamily: 'Geist Mono', fontSize: 11 }}>{a.createdAt ? formatDate(new Date(a.createdAt)) : '—'}</td>
                       </tr>
                     );
                   })}

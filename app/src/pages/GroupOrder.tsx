@@ -1,6 +1,7 @@
 import { useParams, useSearchParams, useNavigate } from 'react-router'
 import { trpc } from '@/providers/trpc'
 import { Users, Loader2, ShoppingBag, AlertTriangle } from 'lucide-react'
+import { formatMoney } from '@/lib/format';
 
 const TEAL = '#5E8B8B'
 
@@ -123,7 +124,7 @@ export default function GroupOrder() {
             {grandTotal > 0 && (
               <div style={{ marginTop: 12, display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 15, color: '#181818' }}>
                 <span>Group Total</span>
-                <span>${grandTotal.toFixed(2)}</span>
+                <span>{formatMoney(grandTotal)}</span>
               </div>
             )}
           </div>

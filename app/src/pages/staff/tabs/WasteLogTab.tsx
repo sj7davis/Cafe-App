@@ -9,6 +9,7 @@ import {
 
 // ─── Role-based tab definitions ───
 import { StatCard } from '../shared';
+import { formatDateTime, formatMoney } from '@/lib/format';
 
 export function WasteLogTab({ venueId }: { venueId: number }) {
   const token = localStorage.getItem('b1-staff-token') || '';
@@ -71,7 +72,7 @@ export function WasteLogTab({ venueId }: { venueId: number }) {
       {/* Today summary */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
         <StatCard icon={<Trash2 size={20} />} label="Today's Waste Items" value={String(todayCount)} color="#d97706" />
-        <StatCard icon={<CreditCard size={20} />} label="Today's Est. Cost" value={`$${todayCost.toFixed(2)}`} color="#dc2626" />
+        <StatCard icon={<CreditCard size={20} />} label="Today's Est. Cost" value={`${formatMoney(todayCost)}`} color="#dc2626" />
       </div>
 
       {/* Log Waste Form */}
@@ -207,10 +208,10 @@ export function WasteLogTab({ venueId }: { venueId: number }) {
                   </span>
                 </td>
                 <td style={{ padding: '12px 16px', color: '#44403c' }}>
-                  {entry.costEstimate != null ? `$${Number(entry.costEstimate).toFixed(2)}` : '—'}
+                  {entry.costEstimate != null ? `${formatMoney(Number(entry.costEstimate))}` : '—'}
                 </td>
                 <td style={{ padding: '12px 16px', color: '#78716c', fontSize: '12px' }}>
-                  {new Date(entry.createdAt).toLocaleString()}
+                  {formatDateTime(new Date(entry.createdAt))}
                 </td>
                 <td style={{ padding: '12px 16px' }}>
                   <button

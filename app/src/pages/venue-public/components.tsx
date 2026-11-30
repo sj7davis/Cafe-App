@@ -7,6 +7,7 @@ import {
 
 // ─── Hours parsing helpers ───────────────────────────────────────────────────
 import { formatCountdown } from './helpers';
+import { formatMoney } from '@/lib/format';
 
 export function OrderAgainRow({
   order,
@@ -153,7 +154,7 @@ export function ModifierModal({
                     <span>{opt.name}</span>
                     {opt.priceAdj !== 0 && (
                       <span style={{ fontSize: 12, color: '#5E5E5E', marginLeft: 'auto' }}>
-                        {opt.priceAdj > 0 ? `+$${opt.priceAdj.toFixed(2)}` : `-$${Math.abs(opt.priceAdj).toFixed(2)}`}
+                        {opt.priceAdj > 0 ? `+${formatMoney(opt.priceAdj)}` : `-${formatMoney(Math.abs(opt.priceAdj))}`}
                       </span>
                     )}
                   </label>
@@ -254,10 +255,10 @@ export function SplitBillPanel({
           }}>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: '#181818' }}>Person {i + 1}</div>
-              <div style={{ fontSize: 12, color: '#5E5E5E' }}>1 / {splitCount} of ${orderTotal.toFixed(2)}</div>
+              <div style={{ fontSize: 12, color: '#5E5E5E' }}>1 / {splitCount} of {formatMoney(orderTotal)}</div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontSize: 16, fontWeight: 700, color: '#5E8B8B' }}>${shareAmount.toFixed(2)}</span>
+              <span style={{ fontSize: 16, fontWeight: 700, color: '#5E8B8B' }}>{formatMoney(shareAmount)}</span>
               <a
                 href={`/v/${slug}?split_pay=1&amount=${shareAmount.toFixed(2)}&person=${i + 1}`}
                 style={{
@@ -284,7 +285,7 @@ export function SplitBillPanel({
         {copiedLink ? '✓ Link Copied!' : '🔗 Copy Split Link'}
       </button>
       <p style={{ fontSize: 11, color: '#5E5E5E', margin: '8px 0 0', textAlign: 'center' }}>
-        Share this link so each person can pay their share of ${shareAmount.toFixed(2)}
+        Share this link so each person can pay their share of {formatMoney(shareAmount)}
       </p>
     </div>
   );
@@ -404,7 +405,7 @@ export function MenuCard({
             </div>
           )}
           <div style={{ fontWeight: 700, fontSize: 15, color: accentColor, marginBottom: dietaryTags.length > 0 ? 6 : 0, marginTop: 6 }}>
-            ${Number(item.price).toFixed(2)}
+            {formatMoney(Number(item.price))}
           </div>
           {dietaryTags.length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>

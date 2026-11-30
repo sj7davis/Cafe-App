@@ -4,6 +4,7 @@ import {
   Loader2, Check, AlertCircle,
   DollarSign,
 } from 'lucide-react';
+import { formatMoney } from '@/lib/format';
 
 
 
@@ -146,15 +147,15 @@ export function FranchiseeTab() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="border p-5" style={statCardStyle}>
               <span style={monoLabel}>Gross Revenue</span>
-              <span style={bigNum}>${Number(split.grossRevenue ?? 0).toFixed(2)}</span>
+              <span style={bigNum}>{formatMoney(Number(split.grossRevenue ?? 0))}</span>
             </div>
             <div className="border p-5" style={statCardStyle}>
               <span style={monoLabel}>Platform Fee ({Number(split.platformFeePercent ?? config?.platformFeePercent ?? 0).toFixed(1)}%)</span>
-              <span style={{ ...bigNum, color: '#B85450' }}>${Number(split.platformFee ?? 0).toFixed(2)}</span>
+              <span style={{ ...bigNum, color: '#B85450' }}>{formatMoney(Number(split.platformFee ?? 0))}</span>
             </div>
             <div className="border p-5" style={statCardStyle}>
               <span style={monoLabel}>Net Payout</span>
-              <span style={{ ...bigNum, color: '#5E8B5E' }}>${Number(split.netPayout ?? 0).toFixed(2)}</span>
+              <span style={{ ...bigNum, color: '#5E8B5E' }}>{formatMoney(Number(split.netPayout ?? 0))}</span>
             </div>
           </div>
         )}
@@ -226,9 +227,9 @@ export function FranchiseeTab() {
                       <td style={{ padding: '10px 10px', color: 'var(--op-text)', fontFamily: 'Geist Mono', fontSize: '0.625rem', whiteSpace: 'nowrap' as const }}>
                         {row.periodStart ? new Date(row.periodStart).toLocaleDateString('en-AU', { month: 'short', year: 'numeric' }) : '—'}
                       </td>
-                      <td style={{ padding: '10px 10px', color: 'var(--op-text)' }}>${Number(row.grossRevenue ?? 0).toFixed(2)}</td>
-                      <td style={{ padding: '10px 10px', color: '#B85450' }}>${Number(row.platformFee ?? 0).toFixed(2)}</td>
-                      <td style={{ padding: '10px 10px', color: '#5E8B5E', fontWeight: 500 }}>${Number(row.netPayout ?? 0).toFixed(2)}</td>
+                      <td style={{ padding: '10px 10px', color: 'var(--op-text)' }}>{formatMoney(Number(row.grossRevenue ?? 0))}</td>
+                      <td style={{ padding: '10px 10px', color: '#B85450' }}>{formatMoney(Number(row.platformFee ?? 0))}</td>
+                      <td style={{ padding: '10px 10px', color: '#5E8B5E', fontWeight: 500 }}>{formatMoney(Number(row.netPayout ?? 0))}</td>
                       <td style={{ padding: '10px 10px' }}>
                         <span style={{ fontFamily: 'Geist Mono', fontSize: '0.5625rem', letterSpacing: '0.06em', textTransform: 'uppercase' as const, padding: '3px 8px', background: `${statusColor}18`, color: statusColor }}>
                           {row.status ?? 'pending'}

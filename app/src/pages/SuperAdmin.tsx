@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { trpc } from '@/providers/trpc';
 import { ArrowLeft, Loader2, Shield, Coffee, DollarSign, Users, Activity, Check, X, Download, Trash2 } from 'lucide-react';
+import { formatMoney } from '@/lib/format';
 
 function downloadJson(filename: string, data: unknown) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -238,7 +239,7 @@ export default function SuperAdmin() {
                 <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 20 }}>
                   <h2 style={{ fontWeight: 600, fontSize: 15, color: '#09090B', margin: 0 }}>Platform Fees Collected</h2>
                   <span style={{ fontWeight: 700, fontSize: 22, color: '#09090B' }}>
-                    ${feesData.totalPlatformFee.toFixed(2)} <span style={{ fontSize: 12, fontWeight: 400, color: '#71717A' }}>AUD</span>
+                    {formatMoney(feesData.totalPlatformFee)} <span style={{ fontSize: 12, fontWeight: 400, color: '#71717A' }}>AUD</span>
                   </span>
                 </div>
                 {feesData.byVenue.length > 0 ? (
@@ -257,7 +258,7 @@ export default function SuperAdmin() {
                         alignItems: 'center',
                       }}>
                         <span style={{ fontSize: 13, fontWeight: 500, color: '#09090B' }}>{v.venueName}</span>
-                        <span style={{ fontSize: 14, fontWeight: 600, color: '#09090B' }}>${v.platformFee.toFixed(2)}</span>
+                        <span style={{ fontSize: 14, fontWeight: 600, color: '#09090B' }}>{formatMoney(v.platformFee)}</span>
                         <span style={{ fontSize: 12, color: '#71717A' }}>{v.payoutCount}</span>
                       </div>
                     ))}

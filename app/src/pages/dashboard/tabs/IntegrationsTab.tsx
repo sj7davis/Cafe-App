@@ -11,6 +11,7 @@ import {
 
 import QRCode from 'qrcode';
 import { useFeatureGate, UpgradeGate } from '../shared';
+import { formatDate, formatMoney } from '@/lib/format';
 
 
 export function IntegrationsTab({ venue, onUpgrade }: { venue: { slug: string; name: string } | null; onUpgrade?: () => void }) {
@@ -366,7 +367,7 @@ export function IntegrationsTab({ venue, onUpgrade }: { venue: { slug: string; n
             </div>
             {lsC?.connected ? (
               <div className="flex flex-wrap gap-2 pt-1" style={{ borderTop: '1px solid var(--op-border-soft)' }}>
-                {lsC.lastSyncAt && <p className="font-data w-full" style={{ fontSize: '0.5625rem', color: 'var(--op-text-secondary)' }}>Last sync: {new Date(lsC.lastSyncAt).toLocaleDateString()}</p>}
+                {lsC.lastSyncAt && <p className="font-data w-full" style={{ fontSize: '0.5625rem', color: 'var(--op-text-secondary)' }}>Last sync: {formatDate(new Date(lsC.lastSyncAt))}</p>}
                 <button style={{ ...primaryBtn, opacity: lsSyncMenu.isPending ? 0.6 : 1 }} disabled={lsSyncMenu.isPending}
                   onClick={() => { setLsSyncMsg(''); lsSyncMenu.mutate({ token }, { onSuccess: () => { setLsSyncMsg('Menu synced!'); showToast('Lightspeed menu synced'); }, onError: (e) => { setLsSyncMsg(e.message); showToast(e.message, false); } }); }}>
                   {lsSyncMenu.isPending ? <Loader2 size={12} className="animate-spin" /> : <Coffee size={12} />}
@@ -448,7 +449,7 @@ export function IntegrationsTab({ venue, onUpgrade }: { venue: { slug: string; n
             </div>
             {imposC?.connected ? (
               <div className="flex flex-wrap gap-2 pt-1" style={{ borderTop: '1px solid var(--op-border-soft)' }}>
-                {imposC.lastSyncAt && <p className="font-data w-full" style={{ fontSize: '0.5625rem', color: 'var(--op-text-secondary)' }}>Last sync: {new Date(imposC.lastSyncAt).toLocaleDateString()}</p>}
+                {imposC.lastSyncAt && <p className="font-data w-full" style={{ fontSize: '0.5625rem', color: 'var(--op-text-secondary)' }}>Last sync: {formatDate(new Date(imposC.lastSyncAt))}</p>}
                 <button style={{ ...primaryBtn, opacity: imposSyncMenu.isPending ? 0.6 : 1 }} disabled={imposSyncMenu.isPending}
                   onClick={() => { setImposSyncMsg(''); imposSyncMenu.mutate({ token }, { onSuccess: () => { setImposSyncMsg('Synced!'); showToast('Impos menu synced'); }, onError: (e) => { setImposSyncMsg(e.message); showToast(e.message, false); } }); }}>
                   {imposSyncMenu.isPending ? <Loader2 size={12} className="animate-spin" /> : <Coffee size={12} />}
@@ -508,7 +509,7 @@ export function IntegrationsTab({ venue, onUpgrade }: { venue: { slug: string; n
             </div>
             {xeroC?.isConnected ? (
               <div className="pt-1 space-y-3" style={{ borderTop: '1px solid var(--op-border-soft)' }}>
-                {xeroC.lastSyncAt && <p className="font-data" style={{ fontSize: '0.5625rem', color: 'var(--op-text-secondary)' }}>Last sync: {new Date(xeroC.lastSyncAt).toLocaleDateString()}</p>}
+                {xeroC.lastSyncAt && <p className="font-data" style={{ fontSize: '0.5625rem', color: 'var(--op-text-secondary)' }}>Last sync: {formatDate(new Date(xeroC.lastSyncAt))}</p>}
                 <div className="flex flex-wrap gap-2 items-end">
                   <div>
                     <label className="font-data block mb-1" style={{ fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--op-text-secondary)' }}>From</label>
@@ -574,13 +575,13 @@ export function IntegrationsTab({ venue, onUpgrade }: { venue: { slug: string; n
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                         <span className="font-data" style={{ fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#5E8B5E' }}>Available Balance</span>
                         <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--op-text)' }}>
-                          ${stripeBalanceQuery.data.available.toFixed(2)} <span style={{ fontSize: '0.625rem', color: 'var(--op-text-secondary)', fontWeight: 400 }}>{(stripeBalanceQuery.data.currency ?? 'aud').toUpperCase()}</span>
+                          {formatMoney(stripeBalanceQuery.data.available)} <span style={{ fontSize: '0.625rem', color: 'var(--op-text-secondary)', fontWeight: 400 }}>{(stripeBalanceQuery.data.currency ?? 'aud').toUpperCase()}</span>
                         </span>
                       </div>
                       {(stripeBalanceQuery.data.pending ?? 0) > 0 && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                           <span className="font-data" style={{ fontSize: '0.5rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--op-text-secondary)' }}>Pending</span>
-                          <span style={{ fontSize: '0.75rem', color: 'var(--op-text-secondary)' }}>${stripeBalanceQuery.data.pending.toFixed(2)}</span>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--op-text-secondary)' }}>{formatMoney(stripeBalanceQuery.data.pending)}</span>
                         </div>
                       )}
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderTop: '1px solid rgba(94,139,94,0.12)', paddingTop: 4, marginTop: 2 }}>

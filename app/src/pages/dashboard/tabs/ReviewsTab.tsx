@@ -7,6 +7,7 @@ import { Star,
 
 
 import { DS } from '../shared';
+import { formatDate } from '@/lib/format';
 
 
 export function ReviewsTab({ venueId }: { venueId: number }) {
@@ -83,7 +84,7 @@ export function ReviewsTab({ venueId }: { venueId: number }) {
             </div>
             <span style={{ fontSize: 13, fontWeight: 600 }}>{r.customerName}</span>
             <span style={{ fontSize: 12, color: 'var(--op-text-secondary)', marginLeft: 'auto' }}>
-              {new Date(r.createdAt).toLocaleDateString()}
+              {formatDate(new Date(r.createdAt))}
             </span>
           </div>
           {r.comment && (

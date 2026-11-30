@@ -14,6 +14,7 @@ import {
 
 
 import { DS, ImageUpload, SortableMenuRow } from '../shared';
+import { formatMoney } from '@/lib/format';
 
 
 export function MenuTab({ venue }: { venue: any }) {
@@ -380,7 +381,7 @@ export function MenuTab({ venue }: { venue: any }) {
                   <strong style={{ color: Number(form.cost) <= Number(form.price) ? '#5E8B5E' : '#B85450' }}>
                     {(((Number(form.price) - Number(form.cost)) / Number(form.price)) * 100).toFixed(0)}%
                   </strong>{' '}
-                  · ${(Number(form.price) - Number(form.cost)).toFixed(2)} profit per item
+                  · {formatMoney((Number(form.price) - Number(form.cost)))} profit per item
                 </p>
               )}
             </div>

@@ -5,6 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts';
+import { formatMoney } from '@/lib/format';
 
 const REASONS = ['Expired', 'Damaged', 'Overproduction', 'Wrong order', 'Dropped', 'Other'];
 
@@ -147,7 +148,7 @@ export function WasteTab() {
           </div>
           <div className="border p-5" style={statCard}>
             <span style={monoLabel}>Estimated cost lost</span>
-            <span style={{ ...bigNum, color: '#B85450' }}>${Number(sum.totalCost ?? 0).toFixed(2)}</span>
+            <span style={{ ...bigNum, color: '#B85450' }}>{formatMoney(Number(sum.totalCost ?? 0))}</span>
           </div>
           {sum.topWastedItems?.length > 0 && (
             <div className="border p-5" style={statCard}>
@@ -246,7 +247,7 @@ export function WasteTab() {
                     <td className="font-data" style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--op-text-secondary)' }}>{row.quantity}</td>
                     <td style={{ padding: '10px 12px', textAlign: 'right', color: 'var(--op-text-secondary)' }}>{row.reason}</td>
                     <td className="font-data" style={{ padding: '10px 12px', textAlign: 'right', color: row.costEstimate ? '#B85450' : 'var(--op-text-muted)' }}>
-                      {row.costEstimate ? `$${Number(row.costEstimate).toFixed(2)}` : '—'}
+                      {row.costEstimate ? `${formatMoney(Number(row.costEstimate))}` : '—'}
                     </td>
                     <td style={{ padding: '10px 12px', textAlign: 'right' }}>
                       <button

@@ -5,6 +5,7 @@ import { trpc } from '@/providers/trpc';
 import {
   Loader2,
 } from 'lucide-react';
+import { formatMoney } from '@/lib/format';
 
 // ─── Role-based tab definitions ───
 
@@ -121,7 +122,7 @@ export function AvailabilityTab({ venueId, token }: { venueId: number; token: st
                 <div style={{ fontWeight: 600, fontSize: 15, color: '#1c1917' }}>{item.name}</div>
                 <div style={{ fontSize: 12, color: '#78716c', marginTop: 1 }}>
                   {item.category && <span style={{ textTransform: 'capitalize' }}>{item.category}</span>}
-                  {item.price && <span style={{ marginLeft: 8 }}>${parseFloat(item.price).toFixed(2)}</span>}
+                  {item.price && <span style={{ marginLeft: 8 }}>{formatMoney(parseFloat(item.price))}</span>}
                 </div>
               </div>
 

@@ -9,6 +9,7 @@ import {
 
 // ─── Role-based tab definitions ───
 import { StatCard } from '../shared';
+import { formatDate, formatMoney } from '@/lib/format';
 
 export function GiftCardsTab({ venueId }: { venueId: number }) {
   const token = localStorage.getItem('b1-staff-token') || '';
@@ -28,7 +29,7 @@ export function GiftCardsTab({ venueId }: { venueId: number }) {
       <h2 style={{ fontSize: '22px', fontWeight: 700, color: '#1c1917', margin: '0 0 24px' }}>Gift Cards</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '28px' }}>
         <StatCard icon={<Gift size={20} />} label="Active Cards" value={String(activeCount)} color="#1c1917" />
-        <StatCard icon={<CreditCard size={20} />} label="Total Value" value={`$${totalValue.toFixed(2)}`} color="#2563eb" />
+        <StatCard icon={<CreditCard size={20} />} label="Total Value" value={`${formatMoney(totalValue)}`} color="#2563eb" />
         <StatCard icon={<CheckCircle size={20} />} label="Redeemed" value={String(redeemedCount)} color="#16a34a" />
       </div>
       <div style={{ background: '#fff', borderRadius: '12px', border: '1px solid #e7e5e4', overflow: 'hidden' }}>
@@ -53,14 +54,14 @@ export function GiftCardsTab({ venueId }: { venueId: number }) {
               <tr key={c.id} style={{ borderBottom: '1px solid #f5f5f4' }}>
                 <td style={{ padding: '12px', fontSize: '14px', fontWeight: 600, fontFamily: 'monospace' }}>{c.code}</td>
                 <td style={{ padding: '12px', fontSize: '14px' }}>{c.recipientName ?? c.recipientPhone ?? '—'}</td>
-                <td style={{ padding: '12px', fontSize: '14px' }}>${Number(c.amount).toFixed(2)}</td>
-                <td style={{ padding: '12px', fontSize: '14px' }}>${Number(c.balance).toFixed(2)}</td>
+                <td style={{ padding: '12px', fontSize: '14px' }}>{formatMoney(Number(c.amount))}</td>
+                <td style={{ padding: '12px', fontSize: '14px' }}>{formatMoney(Number(c.balance))}</td>
                 <td style={{ padding: '12px', fontSize: '14px' }}>
                   <span style={{ padding: '2px 8px', borderRadius: '4px', fontSize: '11px', fontWeight: 600, background: c.isRedeemed ? '#fee2e2' : '#dcfce7', color: c.isRedeemed ? '#dc2626' : '#16a34a' }}>
                     {c.isRedeemed ? 'Redeemed' : 'Active'}
                   </span>
                 </td>
-                <td style={{ padding: '12px', fontSize: '14px', color: '#78716c' }}>{new Date(c.createdAt).toLocaleDateString()}</td>
+                <td style={{ padding: '12px', fontSize: '14px', color: '#78716c' }}>{formatDate(new Date(c.createdAt))}</td>
                 <td style={{ padding: '12px', fontSize: '14px' }}>
                   {!c.isRedeemed && (
                     <button

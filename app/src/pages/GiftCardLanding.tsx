@@ -1,6 +1,7 @@
 import { useParams } from 'react-router'
 import { trpc } from '@/providers/trpc'
 import { useState } from 'react'
+import { formatMoney } from '@/lib/format';
 
 export default function GiftCardLanding() {
   const { code } = useParams<{ code: string }>()
@@ -86,15 +87,15 @@ export default function GiftCardLanding() {
                 Redeemed!
               </p>
               <p style={{ margin: '0 0 0.25rem', fontSize: '1.5rem', fontWeight: 800, color: '#1A1A1A' }}>
-                −${redeemed.discount.toFixed(2)}
+                −{formatMoney(redeemed.discount)}
               </p>
               <p style={{ margin: 0, color: '#5E5E5E', fontSize: '0.875rem' }}>
-                Remaining balance: ${redeemed.remainingBalance.toFixed(2)}
+                Remaining balance: {formatMoney(redeemed.remainingBalance)}
               </p>
             </div>
             {redeemed.remainingBalance > 0 && (
               <p style={{ color: '#5E5E5E', fontSize: '0.8rem' }}>
-                Save this page — your remaining balance is ${redeemed.remainingBalance.toFixed(2)}
+                Save this page — your remaining balance is {formatMoney(redeemed.remainingBalance)}
               </p>
             )}
           </div>

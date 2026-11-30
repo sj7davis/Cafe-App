@@ -1,3 +1,4 @@
+import { formatMoney } from '@/lib/format';
 /**
  * ReceiptPrinter — browser-based thermal receipt printing.
  *
@@ -31,7 +32,7 @@ export function printReceipt(data: ReceiptData) {
   const itemRows = data.items.map(item =>
     `<tr>
       <td style="padding:2px 0">${item.quantity}× ${item.name}</td>
-      <td style="text-align:right;padding:2px 0">$${(Number(item.unitPrice) * item.quantity).toFixed(2)}</td>
+      <td style="text-align:right;padding:2px 0">${formatMoney((Number(item.unitPrice) * item.quantity))}</td>
     </tr>`
   ).join('');
 

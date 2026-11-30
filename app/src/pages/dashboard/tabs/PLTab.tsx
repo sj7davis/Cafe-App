@@ -7,6 +7,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell,
 } from 'recharts';
+import { formatMoney } from '@/lib/format';
 
 
 export function PLTab({ venue: _venue }: { venue: any }) {
@@ -98,7 +99,7 @@ export function PLTab({ venue: _venue }: { venue: any }) {
               <CartesianGrid strokeDasharray="3 3" stroke="var(--op-border-soft)" horizontal={false} />
               <XAxis type="number" tick={{ fontFamily: 'Geist Mono', fontSize: 10 }} tickFormatter={(v: number) => `$${v.toFixed(0)}`} />
               <YAxis type="category" dataKey="category" tick={{ fontFamily: 'Geist Mono', fontSize: 10 }} width={55} />
-              <Tooltip formatter={(v: number) => [`$${Number(v).toFixed(2)}`, 'Revenue']} />
+              <Tooltip formatter={(v: number) => [`${formatMoney(Number(v))}`, 'Revenue']} />
               <Bar dataKey="revenue" fill="#5E8B8B" radius={[0, 3, 3, 0]}>
                 {catData.map((_, i) => <Cell key={i} fill={CHART_COLORS_PL[i % CHART_COLORS_PL.length]} />)}
               </Bar>
@@ -159,9 +160,9 @@ export function PLTab({ venue: _venue }: { venue: any }) {
                   return (
                     <tr key={row.category} style={{ borderBottom: '1px solid var(--op-border-soft)', background: rowColor }}>
                       <td style={{ padding: '10px 10px', fontWeight: 500, color: 'var(--op-text)', textTransform: 'capitalize' }}>{row.category}</td>
-                      <td style={{ padding: '10px 10px' }}>${row.revenue.toFixed(2)}</td>
-                      <td style={{ padding: '10px 10px', color: 'var(--op-text-secondary)' }}>${estCost.toFixed(2)}</td>
-                      <td style={{ padding: '10px 10px', color: '#5E8B5E', fontWeight: 500 }}>${estProfit.toFixed(2)}</td>
+                      <td style={{ padding: '10px 10px' }}>{formatMoney(row.revenue)}</td>
+                      <td style={{ padding: '10px 10px', color: 'var(--op-text-secondary)' }}>{formatMoney(estCost)}</td>
+                      <td style={{ padding: '10px 10px', color: '#5E8B5E', fontWeight: 500 }}>{formatMoney(estProfit)}</td>
                       <td style={{ padding: '10px 10px' }}>
                         <span style={{ fontFamily: 'Geist Mono', fontSize: 11, padding: '2px 8px', background: `${marginColor}18`, color: marginColor }}>{margin}%</span>
                       </td>
@@ -171,9 +172,9 @@ export function PLTab({ venue: _venue }: { venue: any }) {
                 {totalRevenue > 0 && (
                   <tr style={{ borderTop: '2px solid var(--op-border-mid)', background: 'var(--op-stat-bg)' }}>
                     <td style={{ padding: '10px 10px', fontWeight: 700, color: 'var(--op-text)' }}>Total</td>
-                    <td style={{ padding: '10px 10px', fontWeight: 700 }}>${totalRevenue.toFixed(2)}</td>
-                    <td style={{ padding: '10px 10px', color: 'var(--op-text-secondary)' }}>${(totalRevenue * 0.4).toFixed(2)}</td>
-                    <td style={{ padding: '10px 10px', fontWeight: 700, color: '#5E8B5E' }}>${(totalRevenue * 0.6).toFixed(2)}</td>
+                    <td style={{ padding: '10px 10px', fontWeight: 700 }}>{formatMoney(totalRevenue)}</td>
+                    <td style={{ padding: '10px 10px', color: 'var(--op-text-secondary)' }}>{formatMoney((totalRevenue * 0.4))}</td>
+                    <td style={{ padding: '10px 10px', fontWeight: 700, color: '#5E8B5E' }}>{formatMoney((totalRevenue * 0.6))}</td>
                     <td style={{ padding: '10px 10px' }}>
                       <span style={{ fontFamily: 'Geist Mono', fontSize: 11, padding: '2px 8px', background: 'rgba(94,139,94,0.12)', color: '#5E8B5E' }}>60%</span>
                     </td>

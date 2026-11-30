@@ -5,6 +5,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 
 import { DS } from '../shared';
+import { formatDate, formatMoney } from '@/lib/format';
 
 
 export function PromoTab({ venueId: _venueId }: { venueId: number }) {
@@ -147,12 +148,12 @@ export function PromoTab({ venueId: _venueId }: { venueId: number }) {
                 <tr key={c.id} style={{ borderBottom: '1px solid var(--op-border-soft)' }}>
                   <td style={{ padding: '10px 4px', fontFamily: 'Geist Mono', fontWeight: 600 }}>{c.code}</td>
                   <td style={{ padding: '10px 4px' }}>
-                    {c.type === 'percentage' ? `${c.value}% off` : `$${Number(c.value).toFixed(2)} off`}
+                    {c.type === 'percentage' ? `${c.value}% off` : `${formatMoney(Number(c.value))} off`}
                   </td>
                   <td style={{ padding: '10px 4px', textAlign: 'right' }}>{c.usedCount}</td>
                   <td style={{ padding: '10px 4px', textAlign: 'right', color: 'var(--op-text-secondary)' }}>{c.maxUses ?? '∞'}</td>
                   <td style={{ padding: '10px 4px', color: 'var(--op-text-secondary)', fontSize: 12 }}>
-                    {c.expiresAt ? new Date(c.expiresAt).toLocaleDateString() : 'No expiry'}
+                    {c.expiresAt ? formatDate(new Date(c.expiresAt)) : 'No expiry'}
                   </td>
                   <td style={{ padding: '10px 4px', textAlign: 'right' }}>
                     <span style={{

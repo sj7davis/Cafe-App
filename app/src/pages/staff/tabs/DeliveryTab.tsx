@@ -11,6 +11,7 @@ import {
 
 // ─── Role-based tab definitions ───
 import { StatCard } from '../shared';
+import { formatMoney } from '@/lib/format';
 
 export function DeliveryTab({ venueId: _venueId }: { venueId: number }) {
   const token = localStorage.getItem('b1-staff-token') || '';
@@ -146,8 +147,8 @@ export function DeliveryTab({ venueId: _venueId }: { venueId: number }) {
       {/* Stat Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '24px' }}>
         <StatCard icon={<Truck size={20} />} label="Total Orders" value={String(totalOrders)} color="#1c1917" />
-        <StatCard icon={<TrendingUp size={20} />} label="Total Revenue" value={`$${totalRevenue.toFixed(2)}`} color="#16a34a" />
-        <StatCard icon={<CreditCard size={20} />} label="Total Fees Paid" value={`$${totalFees.toFixed(2)}`} color="#dc2626" />
+        <StatCard icon={<TrendingUp size={20} />} label="Total Revenue" value={`${formatMoney(totalRevenue)}`} color="#16a34a" />
+        <StatCard icon={<CreditCard size={20} />} label="Total Fees Paid" value={`${formatMoney(totalFees)}`} color="#dc2626" />
       </div>
 
       {/* Orders Table */}
@@ -190,7 +191,7 @@ export function DeliveryTab({ venueId: _venueId }: { venueId: number }) {
                     </select>
                   </td>
                   <td style={{ padding: '12px 16px', fontWeight: 600, color: net >= 0 ? '#16a34a' : '#dc2626' }}>
-                    ${net.toFixed(2)}
+                    {formatMoney(net)}
                   </td>
                   <td style={{ padding: '12px 16px', color: '#78716c', fontSize: '12px' }}>
                     {o.createdAt ? new Date(o.createdAt).toLocaleDateString('en-AU') : '—'}
